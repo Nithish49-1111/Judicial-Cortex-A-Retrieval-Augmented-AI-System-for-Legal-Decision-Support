@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Judicial Cortex — AI Legal Assistant</title>
+    <meta name="description" content="AI-powered legal knowledge retrieval system for Indian law. Ask questions in Lawyer or Citizen mode and get source-cited answers." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+    <!-- ── HEADER ────────────────────────────────────── -->
+    <header id="app-header">
+        <div class="header-left">
+            <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                <path d="M2 17l10 5 10-5"/>
+                <path d="M2 12l10 5 10-5"/>
+            </svg>
+            <div class="header-brand">
+                <h1>Judicial Cortex</h1>
+                <span class="header-tagline">AI Legal Assistant</span>
+            </div>
+        </div>
+        <div class="header-right">
+            <button id="web-search-toggle" class="header-btn active" title="Toggle external source search (Tavily, Indian Kanoon, Wikipedia)">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                <span>Web Sources</span>
+            </button>
+            <button id="upload-toggle" class="header-btn" title="Upload documents to knowledge base">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                Upload
+            </button>
+            <div id="db-badge" class="db-badge" title="Documents in knowledge base">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+                <span id="db-count">—</span> chunks
+            </div>
+            <div id="mode-switcher" class="mode-switcher">
+                <button id="btn-lawyer" class="mode-btn active" data-mode="lawyer" title="Structured legal analysis with citations and statutory references">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                    Lawyer
+                </button>
+                <button id="btn-citizen" class="mode-btn" data-mode="citizen" title="Plain-language guidance with rights explanations and actionable steps">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    Citizen
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ── UPLOAD PANEL (slide-down overlay) ──────────── -->
+    <div id="upload-panel" class="upload-panel hidden">
+        <div class="upload-panel-inner">
+            <div class="upload-header">
+                <h3>Upload Documents</h3>
+                <p class="upload-desc">Add PDF, TXT, or JSON legal documents to the knowledge base. They'll be chunked, embedded, and made searchable instantly.</p>
+                <button id="upload-close" class="upload-close" title="Close">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+
+            <!-- Drop zone -->
+            <div id="drop-zone" class="drop-zone">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <polyline points="17 8 12 3 7 8"/>
+                    <line x1="12" y1="3" x2="12" y2="15"/>
+                </svg>
+                <p class="drop-text">Drag & drop files here, or <label for="file-input" class="drop-browse">browse</label></p>
+                <p class="drop-formats">PDF, TXT, JSON — up to 50 MB</p>
+                <input type="file" id="file-input" multiple accept=".pdf,.txt,.json" />
+            </div>
+
+            <!-- File queue -->
+            <div id="file-queue" class="file-queue hidden"></div>
+
+            <!-- Upload button -->
+            <button id="upload-btn" class="upload-btn hidden">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                Ingest Documents
+            </button>
+
+            <!-- Upload results -->
+            <div id="upload-results" class="upload-results hidden"></div>
+
+            <!-- Existing files -->
+            <div class="existing-files">
+                <h4>Knowledge Base Files</h4>
+                <div id="existing-files-list" class="existing-files-list">
+                    <p class="muted-text">Loading…</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── MAIN CHAT AREA ────────────────────────────── -->
+    <main id="chat-area">
+
+        <!-- Welcome screen (shown when no messages) -->
+        <div id="welcome-screen" class="welcome">
+            <div class="welcome-icon">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+                    <line x1="12" y1="17" x2="12.01" y2="17"/>
+                </svg>
+            </div>
+            <h2 class="welcome-title">Ask a legal question</h2>
+            <p class="welcome-subtitle" id="welcome-subtitle">Get structured legal analysis grounded in Indian law, with source citations and statutory references.</p>
+
+            <div class="welcome-hints">
+                <p class="hints-label">Try asking:</p>
+                <div id="example-queries" class="example-queries">
+                    <!-- Populated by JS based on mode -->
+                </div>
+            </div>
+
+            <div class="welcome-footer">
+                <p>Responses are grounded in ingested legal documents. Not a substitute for professional legal counsel.</p>
+            </div>
+        </div>
+
+        <!-- Chat messages container -->
+        <div id="messages" class="messages"></div>
+
+        <!-- Typing indicator -->
+        <div id="typing-indicator" class="typing-indicator hidden">
+            <div class="typing-avatar">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            </div>
+            <div class="typing-dots">
+                <span></span><span></span><span></span>
+            </div>
+            <span class="typing-text">Searching legal database…</span>
+        </div>
+    </main>
+
+    <!-- ── INPUT BAR ─────────────────────────────────── -->
+    <footer id="input-bar">
+        <div class="input-wrapper">
+            <textarea
+                id="query-input"
+                placeholder="Ask about Indian constitutional rights, legal procedures…"
+                rows="1"
+                autocomplete="off"
+                aria-label="Legal question input"
+            ></textarea>
+            <button id="send-btn" class="send-btn" title="Send question" disabled>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="22" y1="2" x2="11" y2="13"/>
+                    <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                </svg>
+            </button>
+        </div>
+        <p class="input-hint">Press <kbd>Enter</kbd> to send · <kbd>Shift+Enter</kbd> for new line</p>
+    </footer>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

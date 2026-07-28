@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Gantt Chart</title>
+    <style>
+        body {
+            font-family: inherit;
+            /* Allow system default or specific font if needed, but Times New Roman fits the academic vibe */
+            font-family: "Times New Roman", Times, serif;
+            background-color: #e9ecef;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .gantt-container {
+            background-color: white;
+            padding: 50px 40px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            max-width: 1100px;
+            width: 100%;
+            position: relative;
+        }
+
+        h2 {
+            text-align: center;
+            text-transform: uppercase;
+            text-decoration: underline;
+            font-size: 20px;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 11px;
+            background-color: #fff;
+        }
+
+        th,
+        td {
+            border: 1px solid #000;
+        }
+
+        th {
+            padding: 5px 2px;
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        .task-cell {
+            text-align: left;
+            vertical-align: top;
+            width: 38%;
+            padding: 8px !important;
+            background-color: #cfcfcf !important;
+            /* grey background exactly like the image */
+        }
+
+        .task-title {
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        ol {
+            margin: 4px 0 0 0;
+            padding-left: 18px;
+        }
+
+        li {
+            margin-bottom: 2px;
+            line-height: 1.3;
+        }
+
+        .status-cell {
+            font-weight: bold;
+            text-align: center;
+            width: 50px;
+            background-color: #e6e6e6;
+        }
+
+        td {
+            height: 16px;
+        }
+
+        .bar-plan {
+            background-color: #555555;
+            /* Dark gray */
+        }
+
+        .bar-actual {
+            background-color: #888888;
+            /* Slightly lighter gray */
+        }
+
+        .phase-header {
+            text-align: right;
+            font-weight: bold;
+            font-size: 13px;
+            padding-bottom: 5px;
+            border: none !important;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ═══════════════════════ PHASE 1 ═══════════════════════ -->
+    <div class="gantt-container">
+        <h2>Sample Gantt Chart of Your Project Work</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <td colspan="2" style="border: none;"></td>
+                    <td colspan="20" class="phase-header">PROJECT GANTT CHART - PHASE 1</td>
+                </tr>
+                <tr>
+                    <th rowspan="3">TASKS</th>
+                    <th rowspan="3">STATUS</th>
+                    <th colspan="4">2025</th>
+                    <th colspan="16">2026</th>
+                </tr>
+                <tr>
+                    <th colspan="4">DECEMBER</th>
+                    <th colspan="4">JANUARY</th>
+                    <th colspan="4">FEBRUARY</th>
+                    <th colspan="4">MARCH</th>
+                    <th colspan="4">APRIL</th>
+                </tr>
+                <tr>
+                    <th>W1</th>
+                    <th>W2</th>
+                    <th>W3</th>
+                    <th>W4</th>
+                    <th>W1</th>
+                    <th>W2</th>
+                    <th>W3</th>
+                    <th>W4</th>
+                    <th>W1</th>
+                    <th>W2</th>
+                    <th>W3</th>
+                    <th>W4</th>
+                    <th>W1</th>
+                    <th>W2</th>
+                    <th>W3</th>
+                    <th>W4</th>
+                    <th>W1</th>
+                    <th>W2</th>
+                    <th>W3</th>
+                    <th>W4</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Task 1 -->
+                <tr>
+                    <td rowspan="2" class="task-cell">
+                        <div class="task-title">PHASE - 1<br>INTRODUCTION</div>
+                        <ol>
+                            <li>Detail discuss with supervisor about the project</li>
+                            <li>Problem statement (AI Legal Dashboard)</li>
+                            <li>Objectives</li>
+                        </ol>
+                    </td>
+                    <td class="status-cell">PLAN</td>
+                    <td class="bar-plan"></td>
+                    <td class="bar-plan"></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td class="status-cell">ACTUAL</td>
+                    <td class="bar-actual"></td>
+                    <td class="bar-actual"></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+
+                <!-- Task 2 -->
+                <tr>
+                    <td rowspan="2" class="task-cell">
+                        <div class="task-title">REVIEW LITERATURE WORK</div>
+                        <ol>
+                            <li>Review literature (RAG and Legal AI)</li>
+                            <li>Findings additional information and knowledge about project</li>
+                        </ol>
+                    </td>
+                    <td class="status-cell">PLAN</td>
+                    <td></td>
+                    <td></td>
+                    <td class="bar-plan"></td>
+                    <td class="bar-plan"></td>
+                    <td class="bar-plan"></td>
+                    <td class="bar-plan"></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td class="status-cell">ACTUAL</td>
+                    <td></td>
+                    <td></td>
+                    <td class="bar-actual"></td>
+                    <td class="bar-actual"></td>
+                    <td class="bar-actual"></td>
+                    <td class="bar-actual"></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+
+                <!-- Task 3 -->
+                <tr>
+                    <td rowspan="2" class="task-cell">
+                        <div class="task-title">METHODOLOGY</div>
+                        <ol>
+                            <li>System Architecture Design</li>
+                            <li>Tech Stack Selection</li>
+                        </ol>
+                    </td>
+                    <td class="status-cell">PLAN</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td class="bar-plan"></td>
+                    <td class="bar-plan"></td>
+                    <td class="bar-plan"></td>
+                    <td class="bar-plan"></td>
+                    <td class="bar-plan"></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td class="status-cell">ACTUAL</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td class="bar-actual"></td>
+                    <td class="bar-actual"></td>
+                    <td class="bar-actual"></td>
+                    <td class="bar-actual"></td>
+                    <td class="bar-actual"></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+
+                <!-- Task 4 -->
+                <tr>
+                    <td rowspan="2" class="task-cell">
+                        <div class="task-title">IMPLEMENTATION PROCESS</div>
+                        <ol>
+                            <li>Ingestion Pipeline &amp; Embeddings</li>
+                            <li>Retrieval Pipeline &amp; RAG System</li>
+                            <li>Next.js Web Interface</li>
+                        </ol>
+                    </td>
+                    <td class="status-cell">PLAN</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td class="bar-plan"></td>
+                    <td class="bar-plan"></td>
+                    <td class="bar-plan"></td>
+                    <td class="bar-plan"></td>
+                    <td class="bar-plan"></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td class="status-cell">ACTUAL</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td class="bar-actual"></td>
+                    <td class="bar-actual"></td>
+                    <td class="bar-actual"></td>
+                    <td class="bar-actual" style="background-color: #ff9800;"></td>
+                    <td style="background-color: #ff9800;"></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+
+                <!-- Task 5 -->
+                <tr>
+                    <td rowspan="2" class="task-cell">
+                        <div class="task-title">ANALYZE AND DISCUSSION</div>
+                        <ol>
+                            <li>Test semantic search accuracy</li>
+                            <li>Discussion on Legal Validity</li>
+                        </ol>
+                    </td>
+                    <td class="status-cell">PLAN</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td class="bar-plan"></td>
+                    <td class="bar-plan"></td>
+                    <td class="bar-plan"></td>
+                    <td class="bar-plan"></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td class="status-cell">ACTUAL</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+
+                <!-- Task 6 -->
+                <tr>
+                    <td rowspan="2" class="task-cell">
+                        <div class="task-title">PREPARATION AND PRESENTATION OF FINAL REPORT</div>
+                        <ol>
+                            <li>Documentation and report writing</li>
+                            <li>Final presentation preparation</li>
+                        </ol>
+                    </td>
+                    <td class="status-cell">PLAN</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td class="bar-plan"></td>
+                    <td class="bar-plan"></td>
+                    <td class="bar-plan"></td>
+                    <td class="bar-plan"></td>
+                    <td class="bar-plan"></td>
+                    <td class="bar-plan"></td>
+                    <td class="bar-plan"></td>
+                    <td class="bar-plan"></td>
+                    <td class="bar-plan"></td>
+                    <td class="bar-plan"></td>
+                    <td class="bar-plan"></td>
+                    <td class="bar-plan"></td>
+                    <td class="bar-plan"></td>
+                    <td class="bar-plan"></td>
+                </tr>
+                <tr>
+                    <td class="status-cell">ACTUAL</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td class="bar-actual"></td>
+                    <td class="bar-actual"></td>
+                    <td class="bar-actual"></td>
+                    <td class="bar-actual"></td>
+                    <td class="bar-actual"></td>
+                    <td class="bar-actual"></td>
+                    <td class="bar-actual" style="background-color: #ff9800;"></td>
+                    <td style="background-color: #ff9800;"></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+
+            </tbody>
+        </table>
+    </div>
+
+    <!-- ═══════════════════════ PHASE 2 ═══════════════════════ -->
+    <div class="gantt-container">
+
+        <table>
+            <thead>
+                <tr>
+                    <td colspan="2" style="border: none;"></td>
+                    <td colspan="28" class="phase-header">PROJECT GANTT CHART - PHASE 2</td>
+                </tr>
+                <tr>
+                    <th rowspan="3">TASKS</th>
+                    <th rowspan="3">STATUS</th>
+                    <th colspan="28">2026</th>
+                </tr>
+                <tr>
+                    <th colspan="4">MAY</th>
+                    <th colspan="4">JUNE</th>
+                    <th colspan="4">JULY</th>
+                    <th colspan="4">AUGUST</th>
+                    <th colspan="4">SEPTEMBER</th>
+                    <th colspan="4">OCTOBER</th>
+                    <th colspan="4">NOVEMBER</th>
+                </tr>
+                <tr>
+                    <th>W1</th><th>W2</th><th>W3</th><th>W4</th>
+                    <th>W1</th><th>W2</th><th>W3</th><th>W4</th>
+                    <th>W1</th><th>W2</th><th>W3</th><th>W4</th>
+                    <th>W1</th><th>W2</th><th>W3</th><th>W4</th>
+                    <th>W1</th><th>W2</th><th>W3</th><th>W4</th>
+                    <th>W1</th><th>W2</th><th>W3</th><th>W4</th>
+                    <th>W1</th><th>W2</th><th>W3</th><th>W4</th>
+                </tr>
+            </thead>
+            <tbody>
+
+                <!-- Phase 2 Task 1: Web Dashboard Development -->
+                <tr>
+                    <td rowspan="2" class="task-cell">
+                        <div class="task-title">WEB DASHBOARD DEVELOPMENT</div>
+                        <ol>
+                            <li>Flask/Next.js Web Interface Design</li>
+                            <li>Document Upload &amp; Interactive Search UI</li>
+                            <li>Dual-mode (Lawyer/Citizen) Frontend</li>
+                        </ol>
+                    </td>
+                    <td class="status-cell">PLAN</td>
+                    <td class="bar-plan"></td>
+                    <td class="bar-plan"></td>
+                    <td class="bar-plan"></td>
+                    <td class="bar-plan"></td>
+                    <td class="bar-plan"></td>
+                    <td class="bar-plan"></td>
+                    <td class="bar-plan"></td>
+                    <td class="bar-plan"></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td class="status-cell">ACTUAL</td>
+                    <td class="bar-actual"></td>
+                    <td class="bar-actual"></td>
+                    <td class="bar-actual"></td>
+                    <td class="bar-actual"></td>
+                    <td class="bar-actual"></td>
+                    <td class="bar-actual"></td>
+                    <td class="bar-actual"></td>
+                    <td class="bar-actual"></td>
+                    <td class="bar-actual" style="background-color: #ff9800;"></td>
+                    <td style="background-color: #ff9800;"></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+
+                <!-- Phase 2 Task 2: Expanded Legal Corpus -->
+                <tr>
+                    <td rowspan="2" class="task-cell">
+                        <div class="task-title">EXPANDED LEGAL CORPUS &amp; DATA COLLECTION</div>
+                        <ol>
+                            <li>Integrate IPC, CPC, CrPC documents</li>
+                            <li>Supreme Court &amp; High Court Judgments</li>
+                            <li>Web source integration (Indian Kanoon, Wikipedia)</li>
+                        </ol>
+                    </td>
+                    <td class="status-cell">PLAN</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td class="bar-plan"></td>
+                    <td class="bar-plan"></td>
+                    <td class="bar-plan"></td>
+                    <td class="bar-plan"></td>
+                    <td class="bar-plan"></td>
+                    <td class="bar-plan"></td>
+                    <td class="bar-plan"></td>
+                    <td class="bar-plan"></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td class="status-cell">ACTUAL</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td class="bar-actual"></td>
+                    <td class="bar-actual"></td>
+                    <td class="bar-actual"></td>
+                    <td class="bar-actual"></td>
+                    <td class="bar-actual"></td>
+                    <td class="bar-actual"></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+
+                <!-- Phase 2 Task 3: Advanced Features -->
+                <tr>
+                    <td rowspan="2" class="task-cell">
+                        <div class="task-title">ADVANCED FEATURES IMPLEMENTATION</div>
+                        <ol>
+                            <li>Multi-modal input with OCR integration</li>
+                            <li>Mind maps &amp; timeline visualization</li>
+                            <li>Case similarity analysis system</li>
+                        </ol>
+                    </td>
+                    <td class="status-cell">PLAN</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td class="bar-plan"></td>
+                    <td class="bar-plan"></td>
+                    <td class="bar-plan"></td>
+                    <td class="bar-plan"></td>
+                    <td class="bar-plan"></td>
+                    <td class="bar-plan"></td>
+                    <td class="bar-plan"></td>
+                    <td class="bar-plan"></td>
+                    <td class="bar-plan"></td>
+                    <td class="bar-plan"></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td class="status-cell">ACTUAL</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+
+                <!-- Phase 2 Task 4: Model Fine-tuning -->
+                <tr>
+                    <td rowspan="2" class="task-cell">
+                        <div class="task-title">MODEL FINE-TUNING &amp; OPTIMIZATION</div>
+                        <ol>
+                            <li>Fine-tuned embeddings on Indian legal text corpora</li>
+                            <li>RAG pipeline optimization &amp; prompt engineering</li>
+                            <li>Legal recommendation system</li>
+                        </ol>
+                    </td>
+                    <td class="status-cell">PLAN</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td class="bar-plan"></td>
+                    <td class="bar-plan"></td>
+                    <td class="bar-plan"></td>
+                    <td class="bar-plan"></td>
+                    <td class="bar-plan"></td>
+                    <td class="bar-plan"></td>
+                    <td class="bar-plan"></td>
+                    <td class="bar-plan"></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td class="status-cell">ACTUAL</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+
+                <!-- Phase 2 Task 5: Testing & Evaluation -->
+                <tr>
+                    <td rowspan="2" class="task-cell">
+                        <div class="task-title">TESTING &amp; EVALUATION</div>
+                        <ol>
+                            <li>System testing &amp; performance benchmarking</li>
+                            <li>User acceptance testing</li>
+                            <li>Retrieval accuracy &amp; response quality evaluation</li>
+                        </ol>
+                    </td>
+                    <td class="status-cell">PLAN</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td class="bar-plan"></td>
+                    <td class="bar-plan"></td>
+                    <td class="bar-plan"></td>
+                    <td class="bar-plan"></td>
+                    <td class="bar-plan"></td>
+                    <td class="bar-plan"></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td class="status-cell">ACTUAL</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+
+                <!-- Phase 2 Task 6: Final Deployment & Documentation -->
+                <tr>
+                    <td rowspan="2" class="task-cell">
+                        <div class="task-title">FINAL DEPLOYMENT &amp; DOCUMENTATION</div>
+                        <ol>
+                            <li>Production deployment &amp; hosting</li>
+                            <li>Final report &amp; documentation (Phase 2)</li>
+                            <li>Final presentation &amp; project submission</li>
+                        </ol>
+                    </td>
+                    <td class="status-cell">PLAN</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td class="bar-plan"></td>
+                    <td class="bar-plan"></td>
+                    <td class="bar-plan"></td>
+                    <td class="bar-plan"></td>
+                    <td class="bar-plan"></td>
+                    <td class="bar-plan"></td>
+                    <td class="bar-plan"></td>
+                    <td class="bar-plan"></td>
+                </tr>
+                <tr>
+                    <td class="status-cell">ACTUAL</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+
+            </tbody>
+        </table>
+    </div>
+
+</body>
+
+</html>

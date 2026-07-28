@@ -1,0 +1,598 @@
+=== SLIDE 1 ===
+Department  of 
+Computer Science & Engineering 
+AMARAVATI | AMRITAPURI | BENGALURU | CHENNAI | COIMBATORE | FARIDABAD | KOCHI | MYSURU | NAGARCOIL
+Amrita School of Computing 
+Amrita Vishwa Vidyapeetham, Chennai Campus
+Judicial Cortex: AI-Powered Legal Knowledge Retrieval System
+1:Nithish L [ CH.SC.U4CSE23037 ]
+2:Harshil J [ CH.SC.U4CSE23021 ]
+Batch id : 18
+ Dr.M.Prabhu
+
+=== SLIDE 2 ===
+Problem Statement
+2
+Problem Statement
+Abstract 
+Motivation
+Literature Survey
+Objective
+Architecture Diagram
+Gantt Chart 
+Conclusion
+References
+Legal information is difficult to access and understand for most people. Lawyers, police
+officers, and common citizens often need to search through many legal documents, laws, and
+past case judgments to find relevant information.
+Lawyers and police officers spend a lot of time manually searching for similar cases, legal
+sections, and investigation procedures from large legal databases.
+Although Large Language Models (LLMs) are now widely used in many domains, they
+sometimes generate incorrect or fabricated information (hallucinations), which can be risky
+when dealing with legal matters.
+Retrieval-Augmented Generation (RAG) can reduce this problem by retrieving information
+from real legal documents before generating answers, but its use in legal assistance systems is
+still limited.
+Therefore, there is a need for a RAG-based legal assistance system that helps lawyers retrieve
+case documents, supports police in investigations, and provides basic legal guidance for
+people seeking legal help.
+
+=== SLIDE 3 ===
+Abstract
+3
+Problem Statement
+Abstract 
+Motivation
+Literature Survey
+Objective
+Architecture Diagram
+Gantt Chart 
+Conclusion
+References
+Accessing legal information is often difficult for lawyers, police officers, and common citizens
+who need quick and reliable legal guidance. Although Large Language Models (LLMs) are
+increasingly used across many domains, they may produce hallucinated or incorrect
+information, which is risky in legal applications. This project proposes a domain-specific
+Retrieval-Augmented Generation (RAG) system that retrieves relevant legal documents such as
+laws and past case judgments before generating responses. By grounding answers in verified
+legal sources, the system aims to support lawyers in case retrieval, assist police in
+investigations, and help citizens understand their legal rights and procedures.
+ Technology – Retrieval-Augmented Generation (RAG);
+ Domain – Legal Domain;
+ Data Source – Legal Documents & Case Judgments;
+ Users – Lawyers, Police Officers, Citizens, Pliticians;
+ Objective – Reliable Legal Information Retrieval.
+
+=== SLIDE 4 ===
+Motivation
+4
+Problem Statement
+Abstract 
+Motivation
+Literature Survey
+Objective
+Architecture Diagram
+Gantt Chart 
+Conclusion
+References
+Legal information is often difficult for common citizens to understand, and many people
+do not know their legal rights or procedures.
+Lawyers and police officers spend significant time searching through large legal
+documents, case judgments, and law sections to find relevant information.
+Although Large Language Models (LLMs) are widely used for information systems,
+they may generate hallucinated or unreliable responses, which can be dangerous in
+legal applications.
+Retrieval-Augmented Generation (RAG) provides a way to reduce hallucination by
+retrieving information from verified legal documents before generating responses.
+Therefore, there is a strong motivation to develop a domain-specific legal assistance
+system that can provide reliable legal knowledge for lawyers, police investigators, and
+citizens.
+
+=== SLIDE 5 ===
+Literature Survey 
+5
+Problem Statement
+Abstract 
+Motivation
+Literature Survey
+Objective
+Architecture Diagram
+Gantt Chart 
+Conclusion
+References
+S. No
+Paper Title & Authors
+Year
+Publisher / Journal
+Domain
+Short Summary
+Research Gap
+1
+Retrieval-Augmented Generation for
+Knowledge-Intensive NLP Tasks
+2021
+NeurIPS
+Artificial Intelligence →
+Retrieval-Augmented
+Generation (RAG)
+The paper introduces the
+Retrieval-Augmented
+Generation (RAG) framework
+The framework focuses on
+general knowledge tasks and
+does not address domain-
+specific applications such as
+legal information systems or
+investigation support.
+2
+Enhancing the Precision and
+Interpretability of Retrieval-
+Augmented Generation (RAG) in
+Legal Technology: A Survey
+2020
+IEEE Journal
+Artificial Intelligence → Legal
+AI → RAG Systems
+This paper analyzes the use of
+RAG systems in legal
+technology, focusing on
+improving precision of AI-
+generated legal responses.
+existing studies focus mainly
+on theoretical improvements
+and lack practical
+implementations for assisting
+lawyers, police investigators,
+and common users.
+3
+DSRAG: A Domain-Specific Retrieval
+Framework Based on Document-
+derived Multimodal Knowledge
+Graph
+2021
+IEEE Journal
+Artificial Intelligence →
+Knowledge Graphs → Domain-
+Specific RAG
+paper proposes a domain-
+specific RAG framework that
+integrates document-derived
+multimodal knowledge graphs
+The framework focuses on
+multimodal knowledge
+representation but does not
+specifically address legal
+document retrieval or user-
+oriented legal assistance.
+4
+Retrieval-Augmented Generation for
+Large Language Models: A Survey
+2023
+Springer / Journal
+AI, LLM , RAG
+This survey reviews recent
+advancements in Retrieval-
+Augmented Generation
+architectures for large
+language models
+survey highlights multiple
+RAG architectures, it
+identifies the need for
+domain-specific
+implementations.
+5
+A Survey on Retrieval-Augmented
+Generation for Knowledge-Intensive
+NLP Tasks-(Yuxiang Wu, Feng Zhang,
+Wenhan Xiong, Rui Zhang, Jiawei
+Han)
+2024
+Springer Journal
+Artificial Intelligence →
+Retrieval-Augmented
+Generation (RAG)
+RAG methods that combine
+language models with
+external knowledge retrieval
+to reduce memory limitations
+Lack of domain-specific RAG
+implementations
+
+=== SLIDE 6 ===
+Literature Survey
+5
+Problem Statement
+Abstract 
+Motivation
+Literature Survey
+Objective
+Architecture Diagram
+Gantt Chart 
+Conclusion
+References
+S. No
+Paper Title & Authors
+Year
+Publisher / Journal
+Domain
+Short Summary
+Research Gap
+6
+Artificial Intelligence in Judicial
+Systems: A Systematic Review-
+Giuseppe Contissa, Giovanni Sartor,
+Francesco Lagioia
+2021
+IEEE-accepted Conference
+Artificial Intelligence → Legal
+Systems → Judicial Decision
+Support
+This paper reviews how AI
+systems are used in judicial
+and legal processes to
+support case analysis,
+decision-making, and legal
+research.
+Lack of practical lawyer-
+centric AI systems
+7
+Artificial Intelligence-Assisted
+Decision-Making Method for Legal
+Judgment Based on Deep Neural
+Network – Zhang and others
+2023
+IEEE Access
+Legal AI / Judicial Systems
+Proposes a deep neural
+network–based system to
+assist legal judgment
+decision-making.
+Focuses on prediction, lacks
+document-grounded
+reasoning and lawyer
+interaction.
+8
+Legal Judgment Prediction via
+Artificial Intelligence: A Survey –
+Qian and others
+2024
+IEEE Access
+Legal AI
+Reviews AI techniques used
+for predicting legal judgments
+and court outcomes.
+No RAG-based retrieval or
+explanation for lawyers.
+9
+Legal Case Retrieval Using Deep
+Learning – Chalkidis and others
+2021
+Elsevier / Journal
+Legal NLP
+Uses deep learning to retrieve
+similar legal cases.
+Retrieval-only; no
+summarization or reasoning
+support.
+10
+Explainable Artificial Intelligence:
+Concepts, Methods, and
+Applications – Arrieta and others
+2025
+IEEE Access
+Explainable AI
+Discusses techniques to make
+AI decisions interpretable.
+Not applied to legal decision
+support systems.
+
+=== SLIDE 7 ===
+Literature Survey
+5
+Problem Statement
+Abstract 
+Motivation
+Literature Survey
+Objective
+Architecture Diagram
+Gantt Chart 
+Conclusion
+References
+S. No
+Paper Title & Authors
+Year
+Publisher / Journal
+Domain
+Short Summary
+Research Gap
+11
+Human-Centered Artificial
+Intelligence: A Survey – Xu
+2024
+IEEE Access
+Human-AI Interaction
+Focuses on designing AI
+systems that support human
+users.
+No focus on legal
+professionals or case
+analysis.
+12
+Continual Lifelong Learning with
+Neural Networks – Parisi and others
+2022
+Elsevier – Neural Networks
+AI Memory
+Explains how AI systems learn
+continuously without
+forgetting.
+Not applied to legal
+document memory.
+13
+Knowledge Management Systems in
+the Public Sector: A Review –
+Massaro and others
+2023
+Springer Journal
+Knowledge Management
+Reviews institutional
+knowledge management
+practices.
+No AI-based semantic
+memory system.
+14
+Semantic Search Using Dense
+Vector Representations – Reimers
+and Gurevych
+2024
+Springer / EMNLP
+Semantic Search
+Introduces dense
+embeddings for semantic
+similarity search.
+No legal-specific reasoning
+layer.
+15
+Visual Analytics for Knowledge-
+Intensive Decision Making – Keim
+and others
+2020
+Springer Journal
+Visualization
+Explores visualization of
+complex information.
+Not integrated with legal AI
+systems.
+
+=== SLIDE 8 ===
+Literature Survey 
+5
+Problem Statement
+Abstract 
+Motivation
+Literature Survey
+Objective
+Architecture Diagram
+Gantt Chart 
+Conclusion
+References
+S. No
+Paper Title & Authors
+Year
+Publisher / Journal
+Domain
+Short Summary
+Research Gap
+16
+Retrieval-Augmented Generation for
+Domain-Specific Question
+Answering – Li et al.
+2024
+IEEE Access
+Artificial Intelligence → RAG →
+Domain-Specific QA
+Proposes a RAG-based
+framework for improving
+domain-specific question
+answering using external
+knowledge retrieval.
+Limited focus on legal
+datasets and real-time legal
+assistance applications.
+17
+Improving Hallucination in Large
+Language Models using Retrieval-
+Augmented Generation – Kumar et
+al.
+2025
+Springer
+AI, LLM, RAG
+Focuses on reducing
+hallucination in LLMs by
+integrating retrieval
+mechanisms and grounding
+responses in factual data.
+Does not address domain-
+specific implementation like
+legal document validation.
+18
+Legal Document Retrieval using
+Transformer-based Models – Singh
+et al.
+2024
+IEEE conference
+Legal AI → NLP → Document
+Retrieval
+Uses transformer models for
+retrieving relevant legal
+documents based on query
+similarity.
+Lacks integration with
+generative models for
+explanation or
+summarization.
+19
+Hybrid RAG Systems for Knowledge-
+Intensive Applications – Chen et al.
+2025
+Springer / EMNLP
+RAG Systems → Hybrid AI
+Models
+Introduces hybrid RAG
+systems combining retrieval,
+reasoning, and generation for
+complex queries.
+Not specifically applied to
+legal domain or investigation
+support systems.
+20
+Context-Aware Semantic Search
+using Vector Databases – Ahmed et
+al.
+2024
+Springer Journal
+Semantic Search → Vector
+Databases → AI
+Explores semantic search
+using embeddings and vector
+databases for efficient
+document retrieval.
+Does not include response
+generation or legal-specific
+reasoning.
+
+=== SLIDE 9 ===
+Objective
+6
+Problem Statement
+Abstract 
+Motivation
+Literature Survey
+Objective
+Architecture Diagram
+Gantt Chart 
+Conclusion
+References
+To design and develop a domain-specific Retrieval-Augmented Generation (RAG) system
+for legal information retrieval.
+To enable efficient retrieval of legal documents, case judgments, and law sections using
+semantic search.
+To reduce hallucination in Large Language Model responses by grounding answers in
+verified legal sources.
+To assist lawyers and police officers in quickly accessing relevant legal information for case
+analysis and investigations.
+To provide basic legal guidance for citizens seeking information about their legal rights and
+procedures.
+
+=== SLIDE 10 ===
+Architecture Diagram
+7
+Problem Statement
+Abstract 
+Motivation
+Literature Survey
+Objective
+Architecture Diagram
+Gantt Chart 
+Conclusion
+References
+Proposed RAG-Based Legal
+Assistance System Architecture
+
+=== SLIDE 11 ===
+Implementation 
+7
+Problem Statement
+Abstract 
+Motivation
+Literature Survey
+Objective
+Architecture Diagram
+Implementation
+Gantt Chart 
+Conclusion
+References
+RAG module
+pipeline flow
+retrieval output
+(lawyer  interface)
+
+=== SLIDE 12 ===
+Project Plan – Gantt Chart (Stage by stage project
+execution)
+8
+Problem Statement
+Abstract 
+Motivation
+Literature Survey
+Objective
+Architecture Diagram
+Gantt Chart 
+Conclusion
+References
+
+=== SLIDE 13 ===
+Conclusion
+9
+Problem Statement
+Abstract 
+Motivation
+Literature Survey
+Objective
+Architecture Diagram
+Gantt Chart 
+Conclusion
+References
+This project proposes a domain-specific Retrieval-Augmented Generation (RAG)
+system to improve access to legal information.
+The system retrieves relevant legal documents and case judgments before
+generating responses, helping reduce hallucination in AI-generated outputs.
+It aims to assist lawyers in legal research, support police officers in investigation-
+related queries, and help citizens understand basic legal procedures and rights.
+By combining document retrieval with large language models, the system improves
+the accuracy, reliability, and accessibility of legal knowledge.
+The proposed approach demonstrates how AI-powered retrieval systems can
+enhance legal information systems and support real-world decision-making.
+Future Scope :
+Integration with larger legal databases and court records
+Improved case similarity analysis and legal recommendation systems
+
+=== SLIDE 14 ===
+References ( Min 20)
+10
+[1] P. Lewis et al., “Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks,” Advances in Neural
+Information Processing Systems (NeurIPS), 2020.
+[2] Enhancing the Precision and Interpretability of Retrieval-Augmented Generation (RAG) in Legal Technology: A
+Survey, IEEE Journal, 2020.
+[3] DSRAG: A Domain-Specific Retrieval Framework Based on Document-derived Multimodal Knowledge Graph,
+IEEE Journal, 2021.
+[4] Y. Gao et al., “Retrieval-Augmented Generation for Large Language Models: A Survey,” Springer Journal,
+2023.
+[5] X. Wu, Z. Feng, W. Xiong, R. Zhang, and J. Han, “A Survey on Retrieval-Augmented Generation for
+Knowledge-Intensive NLP Tasks,” Springer Journal, 2024.
+[6] G. Contissa, G. Sartor, and F. Lagioia, “Artificial Intelligence in Judicial Systems: A Systematic Review,” IEEE
+Conference, 2021.
+[7] Zhang et al., “Artificial Intelligence-Assisted Decision-Making Method for Legal Judgment Based on Deep
+Neural Network,” IEEE Access, 2023.
+[8] Qian et al., “Legal Judgment Prediction via Artificial Intelligence: A Survey,” IEEE Access, 2024.
+[9] Chalkidis et al., “Legal Case Retrieval Using Deep Learning,” Elsevier Journal, 2021.
+[10] Arrieta et al., “Explainable Artificial Intelligence: Concepts, Methods, and Applications,” IEEE Access, 2025.
+[11] Xu et al., “Human-Centered Artificial Intelligence: A Survey,” IEEE Access, 2024.
+[12] Paris et al., “Continual Lifelong Learning with Neural Networks,” Elsevier Neural Networks Journal, 2022.
+[13] Massaro et al., “Knowledge Management Systems in the Public Sector: A Review,” Springer Journal, 2023.
+[14] Reimers and Gurevych, “Semantic Search Using Dense Vector Representations,” EMNLP / Springer, 2024.
+[15] Keim et al., “Visual Analytics for Knowledge-Intensive Decision Making,” Springer Journal, 2020.
+Problem Statement
+Abstract 
+Motivation
+Literature Survey
+Objective
+Architecture Diagram
+Gantt Chart 
+Conclusion
+References
+
+=== SLIDE 15 ===
+AMARAVATI | AMRITAPURI | BENGALURU | CHENNAI | COIMBATORE | FARIDABAD | KOCHI | MYSURU | NAGARCOIL
+Thank You
+

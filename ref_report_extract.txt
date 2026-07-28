@@ -1,0 +1,283 @@
+﻿[0] [Normal] AN INTELLIGENT URBAN TRAFFIC MANAGEMENT SYSTEM WITH ADAPTIVE SIGNAL CONTROL, MAP-BASED TRAFFIC INTELLIGENCE AND VEHICLE SECURITY
+[2] [Normal] A PROJECT REPORT
+[3] [Normal] Submitted to
+[5] [Normal] Amrita Vishwa Vidyapeetham
+[6] [Normal] in partial fulfillment for the award of the degree of
+[7] [Normal] BACHELOR OF TECHNOLOGY IN COMPUTER SCIENCE AND ENGINEERING
+[8] [Normal] By
+[9] [Normal] SANJIT RAO S CHAVAN
+[10] [Normal] (Reg. No. CH.SC.U4CSE23142)
+[11] [Normal] VIJAY N
+[12] [Normal] (Reg. No. CH.SC.U4CSE23156)
+[13] [Normal] Supervisor
+[14] [Normal] Prof. Dr. M PRABU
+[16] [Normal] AMRITA VISHWA VIDYAPEETHAM
+[17] [Normal] AMRITA SCHOOL OF COMPUTING
+[18] [Normal] CHENNAI û 601103
+[19] [Normal] March 2026
+[23] [Normal] BONAFIDE CERTIFICATE
+[26] [Normal] This is to certify that the project report entitled ôAN INTELLIGENT URBAN TRAFFIC MANAGEMENT SYSTEM WITH ADAPTIVE SIGNAL CONTROL, MAP-BASED TRAFFIC INTELLIGENCE AND VEHICLE SECURITYö is the bonafide work of SANJIT RAO S CHAVAN (Reg. No. CH.SC.U4CSE23142) and VIJAY N (Reg. No. CH.SC.U4SCE23156), who carried out the project work under my supervision.
+[32] [Normal] SIGNATURE
+[34] [Normal] Dr. S BHAGAVATHI PRIYA
+[35] [Normal] CHAIRPERSON
+[36] [Normal] Department of CSE
+[37] [Normal] Amrita School of Computing
+[38] [Normal] Chennai
+[42] [Normal] INTERNAL EXAMINER
+[43] [Normal] SIGNATURE
+[45] [Normal] Dr. M PRABU
+[46] [Normal] SUPERVISOR
+[47] [Normal] Assistant Professor (Sr. G), Dep of CSE
+[48] [Normal] Amrita School of Computing
+[49] [Normal] Chennai.
+[53] [Normal] EXTERNAL EXAMINER
+[57] [Normal] DECLARATION BY THE CANDIDATE
+[60] [Normal] I declare that the project report entitled ôAN INTELLIGENT URBAN TRAFFIC MANAGEMENT SYSTEM WITH ADAPTIVE SIGNAL CONTROL, MAP-BASED TRAFFIC INTELLIGENCE AND VEHICLE SECURITYö submitted by me for the degree of Bachelor of Technology is the record of the project work carried out by me under the guidance of Dr. M PRABU and this work has not formed the basis for the award of any degree, diploma, associateship, fellowship, titled in this or any other university or other similar institution of higher learning.
+[67] [Normal] SIGNATURE
+[69] [Normal] SANJIT RAO S CHAVAN
+[70] [Normal] (Reg. No. CH.SC.U4CSE23142)
+[75] [Normal] SIGNATURE
+[77] [Normal] VIJAY N
+[78] [Normal] (Reg. No. CH.SC.U4CSE23156)
+[83] [Normal] ABSTRACT
+[85] [Normal] The increasing number of vehicles on the roads is emerging as a major issue in traffic congestion. This is because most classic systems for controlling traffic signals are still operating on fixed timing systems. This means that each lane is allocated a fixed time when the green light is supposed to be on without considering the real demand for traffic at any instant of time. This means that most systems are inefficient with respect to use of the road infrastructure, and this leads to congestion on some roads while others are less utilized.
+[87] [Normal] The journal offers a flexible and interactive system for traffic signal control that varies depending on real-world road traffic conditions rather than fixed timing cycles. The system combines visual vehicle detection and traffic load data provided by map services to provide a more practical and holistic approach to understanding traffic dynamics at road intersections than other methods. The hybrid system compensates for known weaknesses of visual vehicle-detection methods, especially when road traffic conditions are not ideal for visual illumination and exposure at night and during environmental constraints.
+[89] [Normal] In addition, the system incorporates number plate recognition using path cameras installed between consecutive signals to identify unauthorized vehicles and vehicles associated with criminal activities through predefined databases. Once detected, the relevant information about the vehicle can be securely communicated to the next signal or nearby check-post for timely monitoring and intervention by the authorities. This will provide adaptive signal control, real-time traffic intelligence, and proactive security support to contribute toward developing smarter, more robust, and sustainable intelligent traffic management systems for urban cities.
+[91] [Normal] Keywords - Adaptive Traffic Signal Control, Traffic Congestion, Visual Vehicle Detection, Real-Time Traffic Management, Vehicle Surveillance, Number Plate Recognition.
+[96] [Normal] ACKNOWLEDGMENT
+[99] [Normal] This project work would not have been possible without the contribution of many people. It gives me immense pleasure to express my profound gratitude to our honorable Chancellor Sri Mata Amritanandamayi Devi, for her blessings and for being a source of inspiration. I am indebted to extend my gratitude to our Director, Mr. I B Manikantan, Amrita School of Computing and Engineering, for facilitating us all the facilities and extended support to gain valuable education and learning experience.
+[101] [Normal] I register my special thanks to Dr. V. Jayakumar, Principal, Amrita School of Computing and Engineering for the support given to me in the successful conduct of this project. I wish to express my sincere gratitude to Dr. S. Baghavathi Priya, Chairperson, Dr. S. Sountharrajan, Associate Professor, Dr. S. Natarajan, Program Chair and to my supervisor Dr. M. Prabu, Department of Computer Science and Engineering for their inspiring guidance, personal involvement and constant encouragement during the entire course of this work.
+[103] [Normal] I am grateful to Project Coordinator, Review Panel Members and the entire faculty of the Department of Computer Science & Engineering for their constructive criticisms and valuable suggestions which have been a rich source to improve the quality of this work.
+[110] [Normal] STUDENT 1
+[112] [Normal] SANJIT RAO S CHAVAN
+[113] [Normal] CH.SC.U4CSE23142
+[116] [Normal] STUDENT 2
+[118] [Normal] VIJAY N
+[119] [Normal] CH.SC.U4CSE23156
+[123] [Normal] TABLE OF CONTENTS
+[127] [Normal] LIST OF TABLES
+[131] [Normal] TABLE OF FIGURES
+[135] [Normal] LIST OF SYMBOLS AND ABBREVIATIONS
+[139] [Normal] CHAPTER û 1
+[140] [Normal] INTRODUCTION
+[142] [List Paragraph] Background and Context
+[143] [List Paragraph] Urban traffic congestion is one of the biggest challenges that is being faced by many metropolitan cities. This is most primarily due to the rapid population that is growing in these areas which leads to increasing vehicle ownership coupled with poor urban planning of such areas. Due to this, the conventional traffic management system and solutions are mostly inefficient to the current problems being faced.
+[144] [List Paragraph] Traditional traffic systems, use static signal timings, which usually have a fixed duration for green-light for all the lanes irrespective of considering conditions like the actual vehicle density, traffic fluctuations and certain time durations of the days where traffic is very high. Therefore, such systems fail to adapt leading to severe congestion.
+[145] [List Paragraph] With the help of computer vision and deep-learning, this has opened a new paradigm û Intelligent Transportation Systems (ITS), which with the help of data received from sources like cameras, sensors and other networks enhance traffic management and make traffic control more adaptive. This project is proposing an efficient system which follows this paradigm, by responding to real-time vehicle density and also ensuring reliability under external and unpredictable conditions like poor visibility, adverse weather etc.
+[147] [List Paragraph] Problem Statement
+[148] [List Paragraph] The problem which we are addressing here is the inefficiency of existing traffic control systems in managing modern urban traffic. Due to the traditional systems assigning static signal timings to each lane without considering the real-time vehicle density it has led to the following problems:
+[149] [List Paragraph] High congestion in only one lane, while other lanes are being under-utilized which leads to unequal distribution of road capacity.
+[150] [List Paragraph] Wastage of green signal time during low traffic or off-peak periods.
+[151] [List Paragraph] Poor adaptability during peak hours, night-time, rainy conditions where traffic is mostly unpredictable.
+[152] [List Paragraph] Lack of intelligent prioritization for emergency vehicles, leading to delays in emergency responses.
+[153] [List Paragraph] Poor handling of unexpected circumstances like any procession, road-show, blockages.
+[154] [Normal] All this, which eventually lead to longer waiting times for commuters. Along with the issues rising from signal timings there is also an absence of monitoring mechanisms which identify vehicles who violate traffic rules.
+[156] [List Paragraph] Motivation
+[157] [List Paragraph] The main factors, which has propelled us in finding and addressing this issue, is firstly, the increasing difficulty in urban mobility, with traffic congestion causing significant delays, increased fuel consumption and which leads to frustration among commuters.
+[159] [List Paragraph] Additionally, existing adaptive systems rely exclusively on camera-based vehicle detection. These systems usually perform well under well-lit conditions during daytime, but often fail at night times and also during rain or foggy conditions, and these are the exactly the conditions where traffic control is critical. Furthermore, there is a lack of incorporating multiple data sources and not only relying on camera footages, which is exactly where we are diving in by including data which is received from digital map services, where data such as vehicle heatmaps, approximate time taken to reach a particular point and others can serve as additional inputs.
+[161] [List Paragraph] Project Objectives
+[162] [List Paragraph] The objective of this project is to develop an intelligent traffic management system that makes dynamic decisions and allocates traffic signal timings by considering real-time conditions like vehicle density and incorporating multiple data sources to smartly make a decision.
+[163] [List Paragraph] Designing a dynamic traffic signal control mechanism that adjusts green signal durations based on vehicle density approaching at different lines in an intersection.
+[164] [List Paragraph] A vehicle detection module that accurately identifies and counts the vehicles from a live camera feed.
+[165] [List Paragraph] Additionally, integrating map-based traffic intelligence as an additional data source for better decision accuracy, especially during night time and adverse weather conditions.
+[166] [List Paragraph] Implementing a fallback mechanism that ensure a stable system and overall operation even when camera-based detection fails or is unreliable.
+[167] [List Paragraph] Intelligent prioritization for emergency vehicle so that there is no obstruction for people involved in emergency situations.
+[168] [List Paragraph] Also, developing a vehicle security module that detects number plate which is used to flag vehicles that violate rules and propagating such signals to nearby check-posts.
+[169] [Normal] The whole system will be implemented in a simulation environment using SUMO (Simulation of Urban Mobility).
+[171] [List Paragraph] Scope and Limitations
+[172] [List Paragraph] Scope
+[173] [List Paragraph] This project presents an overview of the design and validation of an automated system of traffic management for a four-lane intersection in an urban area. The systemÆs architecture is based on the integration of computer vision and synthetic data in real-time to optimize the flow of traffic through the following components:
+[174] [List Paragraph] Computer Vision-Based Detection: It is based on the YOLOv8 algorithm, which analyses each camera feed independently and processes real-time data in the form of vehicle counts, which is the primary parameter of traffic signal management.
+[175] [List Paragraph] Hybrid Decision Engine: It is based on an ensemble method that integrates real-time data with synthetic data based on maps of traffic intelligence. It is used to compute optimal green time based on constraints of minimum and maximum times set during the design of the system.
+[176] [List Paragraph] System Resilience: It is based on a robust system that ensures the systemÆs performance is not adversely affected in case of camera deterioration or failure, and it automatically switches to other data sources such as maps and default timings set during the systemÆs design.
+[177] [List Paragraph] Security & Enforcement: It is based on the Automatic Number Plate Recognition system, which identifies and checks vehicles against authorized data and alerts the system in case of suspicious license plates.
+[178] [List Paragraph] Simulation & Validation: It is based on the SUMO, which is used to validate the systemÆs performance in real-time.
+[180] [List Paragraph] Limitations
+[181] [List Paragraph] The limitations of the current project are as follows:
+[182] [List Paragraph] Simulation Based Validation: The system is developed within a controlled simulation environment, with the idea of physical deployment and integrating with hardware out of the scope.
+[183] [List Paragraph] Data Dependencies: The map-based data uses a synthetic dataset which is built for a predefined intersection.
+[184] [List Paragraph] Number plate recognition: The number plate recognition system assumes the fact that the plate is clearly visible and currently is subject to better handling under conditions like high-speed vehicles, unfavorable lighting.
+[185] [List Paragraph] Emergency Vehicle Detection: Presently, the logic for handling emergency vehicles is rule based and doesnÆt include real-time audio detection.
+[187] [Normal] CHAPTER û 2
+[188] [Normal] LITERATURE REVIEW
+[190] [Normal] 2.1 Overview of existing Research Work
+[191] [Normal] The field of adaptive traffic control has evolved overtime from developing rule-based systems to introducing systems using machine learning and computer vision models. The primary motivation, behind all the existing work is to move from static methods to exploring dynamic ways of handling traffic.
+[192] [Normal] 2.1.1 Sensor Based Approach
+[193] [Normal] Earlier works highlighted usage of physical sensors which are embedded near roads. Sensors like inductive loops, radar, ultrasonic sensors, RFID tags and wireless sensor networks. Systems built on top of these receive constant data, and make further decision based on it. However, these systems require high installation costs, vulnerable to damage and also is difficult to scale. Therefore, by introducing camera-based systems, the problem has been exposed to a new domain of solutions for the problem.
+[194] [Normal] 2.1.2 Deep Learning Approach
+[195] [Normal] With the development of deep learning, especially the YOLO family of object detection model, through real-time vehicle detection from camera feed, there have been plethora of solutions that have been proposed. The existing works have started from YOLOv3 and developed all the way to delivering results from YOLOv11 models. All these works demonstrate real-time vehicle counting, categorizing the vehicle and analyzing vehicle density.
+[196] [Normal] The below, Table 2.1 provides an extensive summary of the key works in this domain:
+[198] [Normal] Table 2.1: Summary of Reviewed Works on Adaptive Signal Control and Related Areas
+[200] [Normal] 2.2 Analysis of Base Paper
+[201] [Normal] The primary base paper selected for this project is published by M Ashkanani, A Al-Ajmi, A Alhayyan, Z Esmael titled ôA Self-Adaptive Traffic Signal System Integrating Real-Time Vehicle Detection and License Plate Recognition for Enhanced Traffic Managementö.
+[202] [Normal] 2.2.1 System Overview and Architecture
+[203] [Normal] The system presented by Ashkanani et al. is comprised of three tightly coupled components, namely, the vehicle detection component, the license plate recognition component, and the web-based digital twin component. The vehicle detection component is based on YOLOv11, which is the latest version in the YOLO series presented by Ultralytics. A camera is placed at the intersection and faces upstream. The camera captures video in real time, and vehicle detection is done by calculating the number of vehicles in each frame. This is then used to calculate the level of congestion. The level of congestion is then used to determine the length of time for which the lights will be green. The hardware controller is implemented as a Raspberry Pi 4 and Arduino Uno. The Raspberry Pi 4 is used to run the ML inference engine, and Arduino Uno is used to directly interface with the physical hardware. The logic for determining the length of time for which the lights will be green is as follows. The system will operate at three levels of congestion, namely, low, medium, and high. The time for which the lights will be green will be 10 seconds, 20 seconds, and 30 seconds for low, medium, and high levels, respectively. The system will also be set to ensure that there is a minimum and maximum time for which the lights will be green. The license plate recognition component is implemented as follows. The system is implemented as Tesseract OCR. The Tesseract OCR is preceded by a series of steps that include normalization, noise removal, and adaptive thresholding. The violation detection component is implemented as follows. A boundary line is defined in the video frame. The system then checks if the vehicle crosses this line. The license number is then read and stored in a log file along with time.
+[204] [Normal] 2.2.2 Dataset and Training
+[205] [Normal] The system was trained on a dataset that was a combination of 7,000 images from two publicly available Roboflow datasets, Vehicle_Detection_YOLOv11, and vehicle_license_plate. It was trained for 125 epochs with an image size of 640 pixels and batch size of 30. Model parameters were, initial learning rate of 0.1, a final learning rate of 0.001 and a patience of 10 epochs.
+[206] [Normal] 2.2.3 Experimental Results
+[207] [Normal] The results for the YOLOv11 for the parameters of precision, recall and mAP@50 were found to be 0.951, 0.894, 0.951 respectively for both vehicle and license plate classes. Compared to the performance of the YOLOv8, which was tested under the same conditions, the performance of the YOLOv11 was significantly high in mAP@50-95 at 0.854 compared to the mAP@50-95 value of the YOLOv8, which was 0.662. However, the computational resources required were significantly low at 6.3 GFLOPs compared to the YOLOv8, which required 78.7 GFLOPs. For the case of inference speed, the YOLOv11 took 1.5 ms per image compared to the YOLOv8, which took 5.0 ms. The accuracy of the system was high at 95.1% under normal conditions but reduced to around 85% when the weather conditions were heavy rain. Compared to the case where the system had a fixed cycle of 60 seconds, the maximum waiting time was reduced by 43.75%.
+[208] [Normal] 2.2.4 Limitations Identified
+[209] [Normal] However, despite all these positive aspects of the system, the base paper also has some defined limitations that are equally important and which have been addressed in the extension of the system as proposed in our project. The limitations of the base paper are: the system is based only on cameras and does not have any other source of data. This makes the system more prone to failure in adverse environmental conditions such as rain, fog, and low visibility during nighttime. The paper also admits that in the event of heavy rain, the system is only 85% effective. However, this limitation has not been sufficiently validated. The system does not have any fallback strategy. This means that in the event of degradation in the quality of the camera data, the system is not defined to react. The system only considers one intersection and does not consider multiple intersections that could be adjacent to each other and could be taken care of by the system in an integrated way. The three-tier congestion level is also not sufficiently accurate because the congestion level is not always three-tiered in the real world and could be more fluid in nature. The digital twin is also not used as an aid in decision-making and is only used as a monitoring tool.
+[211] [Normal] 2.3 Existing approaches to Vehicle-Detection
+[212] [Normal] 2.3.1 Classical Computer-Vision Models
+[213] [Normal] Prior to the emergence of deep learning methods, vehicle detection in traffic systems was dominated by classical image processing techniques. Techniques such as frame differencing, background subtraction, Histogram of Oriented Gradients (HOG), and the Viola-Jones algorithm were the primary methods in the development of early vision-based traffic systems. However, these methods were highly susceptible to changes in lighting conditions and weather. In addition, the problem of occlusion, in which one vehicle was obstructed by another, was another problem that plagued these methods.
+[214] [Normal] 2.3.2 CNN and Reinforcement Learning Based Approaches
+[215] [Normal] CNN has also been utilized independently in the density estimation and classification of traffic scenes. Bidwe et al. utilized the five-layer CNN in the videos captured using the high-way CCTV cameras in Seattle and Washington and achieved an accuracy of 99.6% in classifying the density of the traffic flow into High, Medium, and Low. Another use of the 2D CNN is the vehicle counting in the SUMO and Pygame simulated scenarios, which achieved 90% more accuracy in the Pygame scenario than the SUMO scenario. Reinforcement Learning is another technique that has been utilized in the context of traffic signal control, where agents are taught to act according to the reward they receive in the environment. Ma et al. demonstrated the effectiveness of the proposed technique, Stochastic Deep Actor-Critic (SDAC). This technique reduced the length of the queue and the average delay compared to the DQN technique.
+[216] [Normal] 2.3.3 YOLO-based single-stage detectors
+[217] [Normal] The YOLO series, including YOLO, YOLOv2, YOLOv3, YOLOv4, YOLOv5, YOLOv6, YOLOv7, YOLOv8, and YOLOv11, has become synonymous with vehicle detection in an adaptive traffic system due to the fast detection times, which are achieved by the YOLO series due to their capability to predict bounding boxes and probabilities in a single forward pass through the network. The transition from YOLOv2 to YOLOv11 can be compared to a smooth curve, which is continuously improving in terms of accuracy, speed, and applicability in resource-constrained environments.
+[218] [Normal] YOLOv3 was used in various projects for various purposes in smart traffic management. For instance, Oltean et al. used a pre-trained Tiny YOLOv3 for vehicle tracking in various directions with 100% accuracy at 33.5 FPS. Khan et al. used YOLOv3 in conjunction with road geometry parameters for optimal green time estimation. The accuracy in vehicle detection was 81.1%. YOLOv4, as used by Sentosa et al., improved vehicle detection for five classes of vehicles with 85.61% accuracy. YOLOv5 was used by Dirir et al. and Shirazi et al. for vehicle detection.
+[220] [Normal] 2.4 Map-Based and IoT-Integrated Traffic Systems
+[221] [Normal] Another relatively untapped area of research with increasing practical applications is the utilization of real-time data from digital map services and IoT sensor networks for input into traffic signal control systems. This category of research is particularly relevant to the current project due to its focus on overcoming some of the limitations of camera-based systems in unfavorable conditions.
+[222] [Normal] Mahima et al. proposed a dynamic system for controlling traffic lights, utilizing data from Google Maps in conjunction with IoT devices installed at intersections. They used real-time data from Maps API for traffic density. They also proposed an efficient system for controlling traffic lights using data from Google Maps. They also showed that map-based data can be used as an alternative to physical sensor data in certain conditions. Abougarair and Edardar proposed a system for controlling traffic lights using Google Maps data. They also proposed an efficient system for controlling traffic lights using Google Maps data as input. However, in both of these systems, visual vehicle detection is not used as an alternative source of data. Therefore, these systems are completely dependent on the availability of map API data. Hossan and Nower proposed a dynamic traffic light control system using fog computing, which prioritizes public transport. Oliveira et al. proposed a smart traffic light system using IoT for real-time monitoring.
+[223] [Normal] The common drawback of all of the above-mentioned works is that there is no clear strategy for the fusion of various data sources. The proposed system tries to solve this problem by developing an ensemble decision engine that can use both camera- and map-based intelligence, with the latter used as a fallback in case of poor quality of the camera images.
+[225] [Normal] 2.5 Number-Plate Recognition Methods
+[226] [Normal] Automatic Number Plate Recognition (ANPR) has been an active area of research and has been an integral component of traffic security systems.
+[227] [Normal] 2.5.1 Deep Learning Based ANPR
+[228] [Normal] The latest ANPR techniques have incorporated end-to-end deep learning models. Shahrear et al. used YOLOv3 for vehicle detection and OpenCV for violation boundary detection. They achieved an accuracy of 94% in car detection and 98% in plate detection. The processing time for violation detection is 2.84 s, and for plate detection, it is 3.85 s. Al-Hasan et al. proposed an advanced version of YOLOv8-based ANPR. They achieved an accuracy of 93% in automatic number plate recognition. Li et al. used CNN and LSTM for character detection. They achieved 86.22% precision and 97.19% recall in character detection using CNN and LSTM. The context of preceding characters is used to recognize the following characters. Tesseract is an OCR engine used in the base paper by Ashkanani et al. Tesseract is an open-source character recognition engine. Its latest version uses an LSTM-based neural network. It is effective in character detection for standard license plates. Its performance may degrade for non-standard plates.
+[230] [Normal] 2.6 Research Gap Identified
+[231] [Normal] The following research gaps have been identified:
+[232] [List Paragraph] Gap-1: Absence of Map-Based and Upstream Traffic Intelligence.
+[233] [List Paragraph] Gap-2: Vulnerability to adverse environmental conditions.
+[234] [List Paragraph] Gap-3: Lack of a robust fallback mechanism.
+[235] [List Paragraph] Gap-4: Absence of multi-intersection coordination.
+[236] [List Paragraph] Gap-5: Inadequate emergency vehicle prioritization.
+[237] [List Paragraph] Gap-6: Inability to simultaneously support traffic security and adaptive signal control.
+[239] [Normal] CHAPTER û 3
+[240] [Normal] DATASET DESCRIPTION
+[242] [Normal] 3.1 Dataset Requirements
+[243] [Normal] The dataset used for training the model is arguably the most important factor for any kind of deep learning model, including any kind of vehicle detection model. Since we the project is expected to perform at intersections in cities in India, the requirements of the dataset to train the model would be higher than any benchmark dataset. The following requirements were identified as being essential for the dataset.
+[245] [List Paragraph] It is essential that the dataset that is used for training the model includes all kinds of vehicles that are commonly encountered on Indian roads.
+[246] [List Paragraph] The dataset should contain images that were taken in different environmental and lighting conditions.
+[247] [List Paragraph] With regard to the number plate recognition module, the dataset should contain high-resolution images of vehicle number plates in different conditions.
+[249] [Normal] 3.2 Primary Dataset
+[250] [Normal] The primary dataset used for training and evaluation of the vehicle detection model in Phase 1 of this project is the Road Vehicle Images Dataset provided on Kaggle by ashfakyeafi (https://www.kaggle.com/datasets/ashfakyeafi/road-vehicle-images-dataset). This is because it is more representative of the road conditions in India than the other global standard datasets like MS COCO and UA-DETRAC.
+[252] [Normal] 3.2.1 Dataset Composition
+[253] [Normal] The dataset contains around 7,710 images of road vehicles. The images in the dataset have been collected from the Indian environment of roads/traffic. The images cover various classes of vehicles that are commonly encountered in Indian traffic, such as two-wheelers, auto-rickshaws, cars, vans, buses, and trucks/lorries.
+[259] [Normal] Table 3.1: Dataset split for training, validation and testing.
+[260] [Normal] 3.2.2 Supplementary Data Sources
+[261] [Normal] In addition to the Kaggle dataset, the project also intends to include physically collected video footage of actual Indian road intersections. This dataset will also be used in addition to the other data sources.
+[262] [Normal] Also, for the map-based intelligence module, another dataset will be generated. This dataset will include time-series data of Indian road intersections. This dataset will include data such as hour of day, day of week, weather condition, vehicle density, and congestion history.
+[264] [Normal] 3.3 Challenges Represented in Dataset
+[265] [Normal] The various challenges which act as an obstruction in getting dataset are:
+[266] [List Paragraph] Under-representation of Indian Road conditions.
+[267] [List Paragraph] Class imbalance - There are too many images of two-wheelers and cars, whereas images of buses and heavy goods vehicles are less.
+[268] [List Paragraph] Adverse Lighting and Weather.
+[269] [List Paragraph] Vehicle Occlusions at Dense Intersections.
+[271] [Normal] 3.4 Data Pre-Processing Plan
+[272] [Normal] In order to effectively train the model and deliver better results, it is required to carry out the pre-processing steps of the dataset properly. An overview of the procedure to be followed is given below:
+[273] [List Paragraph] Image Resizing and Normalization û Resizing images to the size of 640 x 640 pixels is to be implemented. This is because the process is both accurate and swift. Additionally, normalization of the pixel value in the range of 0 to 1 is planned to be implemented.
+[274] [List Paragraph] Data Augmentation û Techniques like flipping, rotating, color modulations, blurs are to be introduced in the existing dataset so that the model is robust to perform equally well for slightly different images used in training.
+[275] [List Paragraph] Video Frame extraction - From each of the video streams, frames are extracted at specific intervals, such as at one frame per second or every two seconds. This is more than sufficient to detect any significant changes in the number of vehicles due to changes in signal phase.
+[277] [Normal] CHAPTER û 4
+[278] [Normal] BACKGROUND
+[280] [Normal] 4.1 Overview of Object Detection
+[281] [Normal] Object detection is an essential problem in computer vision. Object detection is defined as identifying an object, identifying the location of the object, and identifying the type of object in an image or video stream. Object detection is much more complex than image classification, where an image is classified according to its category.
+[282] [Normal] With regard to the issue of traffic management, object detection is used in the sensor part of the system, which transforms the pixel value of an image from the camera into useful information with regard to the number of vehicles of particular classes in particular lanes.
+[284] [Normal] Object detection algorithms can be classified into two classes. The two classes of the object detection algorithms are two-stage object detection algorithms, and the other class is one-stage object detection algorithms. The most widely used algorithm in the two-stage object detection algorithms is the Faster R-CNN and the widely used algorithms in the one-stage object detection algorithm are YOLO and SSD.
+[286] [Normal] 4.2 YOLO Architecture Overview
+[287] [Normal] The YOLO series of real-time object detection models. What is unique in the YOLO algorithm is that, unlike other real-time object detection models, in the YOLO algorithm, the detection of the objects in the image is done in one single pass, whereas in other models, the detection of the objects in the image is done in two passes.
+[289] [Normal] 4.2.1 YOLOv8 û Chosen for Phase 1
+[290] [Normal] YOLOv8, the latest version of YOLO, was released in January 2023 by Ultralytics. It is the version of YOLO that will be used in the projectÆs Phase 1. It is the most mature and best documented version of YOLO, with a simple Python API (the Ultralytics library), which supports training, validation, and export of the model in different formats (ONNX, TorchScript, TensorRT), suitable for different deployment scenarios. The YOLOv8 is available in five scale variations: nano (n), small (s), medium (m), large (l), and extra-large (x), allowing the precision-speed tradeoff to be adjusted based on available hardware resources. The medium-scale YOLOv8m is the best balance of precision and speed, suitable for the projectÆs simulation environment.
+[292] [Normal] 4.3 Traffic Signal Control Theory
+[293] [Normal] 4.3.1 Fixed-Time vs Adaptive Control
+[294] [Normal] The various control systems for traffic signal control can be placed on a spectrum that varies from completely pre-timed to completely adaptive. In the completely pre-timed system, all the signal phase control decisions, including the green running time, the yellow clearance interval, and the red clearance signal, are made in advance according to historical surveys of the traffic and remain fixed during the day or vary in large blocks of time-of-day. However, it is incapable of responding to unexpected variations in the average conditions. A fully adaptive system, as proposed in this project, constantly estimates the state of the traffic flow in the intersection and calculates optimal signal timings for the upcoming phase.
+[295] [Normal] 4.3.2 Signal Timing Computation
+[296] [Normal] The most commonly used formula for computing the optimal cycle length is Webster's formula, which seeks to minimize total intersection delays as a function of total lost time and total degrees of saturation. However, instead of using WebsterÆs formula because it requires the use of saturation flow rates that are not feasible in the simulation environment, the green time is determined in proportion to the number of vehicles detected in the lane compared to the total number of vehicles detected in all the lanes, within the minimum and maximum green time ranges.
+[298] [Normal] 4.4 Simulation Environment
+[299] [Normal] SUMO is an open-source, microscopic, multi-modal traffic simulation tool developed by the German Aerospace Center (DLR), which is used for simulating urban mobility. It is used in academic research for testing traffic management strategies in a simulated environment. SUMO is used for simulating microscopic traffic movements at the level of individual vehicles.
+[301] [Normal] 4.5 Map-Based Traffic Data
+[302] [Normal] The digital maps, which are used by Google Maps, Here Maps, TomTom, etc., offer access to aggregate real-time and historic traffic data from various diverse sources, including GPS signals of mobile devices, probe vehicles, and historic databases of traffic patterns. The data can be queried using API calls, which allow querying real-time traffic conditions such as the speed of vehicles, density of congestion, estimated travel times, etc., along with specific locations on the road.
+[304] [Normal] 4.5.1 Role in the proposed System
+[305] [Normal] As proposed, the map-based traffic information will have two different uses.
+[307] [Normal] Firstly, it will be used as a supplementary input for the ensemble decision engine, allowing it to corroborate or even modulate the vehicle count information received from the camera detection.
+[309] [Normal] Secondly, and most importantly, the map-based information will be used as a primary source of input in the event that camera-based information is not available, for instance, in the event of night time, heavy rain, or even hardware failure.
+[311] [Normal] 4.5.2 Synthetic Data for Simulation
+[312] [Normal] As live access to a map service's APIs would create a dependency on network connectivity and the management of a map service's API keys, not desirable in an academic simulation environment, a synthetic map intelligence dataset is currently being developed for the purpose of this project.
+[314] [Normal] 4.6 Overview of Number Plate Recognition
+[315] [Normal] Automatic Number Plate Recognition (ANPR) is defined as "the use of digital technologies to read and extract information from a vehicle's number plate from a single or sequence of images or video." ANPR has been in use since the 1970s, and the advent of deep learning-based ANPR systems has greatly improved the accuracy of number plate recognition compared to traditional approaches.
+[317] [Normal] 4.6.1 Indian Number Plate Specifics
+[318] [Normal] The format of Indian number plates is standardized under the Motor Vehicles Act. They are of the format 'State Code - District Code - Ongoing Series - Unique Number.' High Security Registration Plates (HSRP) are used for vehicles registered after 2005. These plates include a chromium-based hologram and a unique identification number laser-etched onto them. In addition, the font used in HSRP plates is standardized.
+[319] [Normal] 4.6.2 Security Application in this project
+[320] [Normal] The ANPR module of the proposed system is designed for vehicle security, not violation. The plate numbers detected by the system are cross-referenced with a database of flagged plates, including those of stolen vehicles, vehicles used for criminal activity, vehicles with expired registration, or those with expired insurance, which would then prompt a security alert. This alert is sent via the inter-signal communication protocol to the next signal downstream, as well as to an authority check-post, for real-time interception.
+[323] [Normal] CHAPTER û 5
+[324] [Normal] METHODOLOGY
+[326] [Normal] 5.1 Overview of the proposed system
+[327] [Normal] The system that is proposed is an Intelligent Urban Traffic Management System that controls the signal timings at a four-lane signalized intersection through the use of real-time visual vehicle detection, traffic intelligence through the use of maps, and an ensemble decision mechanism. The system is implemented entirely within the simulation environment, where the camera input is provided by the pre-recorded video feed of the lanes on the road, while the visualisation and simulation layer is provided by the SUMO Simulator. The system also includes an intelligent vehicle security system that includes the use of the vehicle's license plates.
+[328] [Normal] The system's architecture is based on the following design principles: the use of multiple data sources, where the system is not dependent on the use of a single data source but rather combines the information provided by the camera-based vehicle detection system and the map-based traffic intelligence system through an ensemble mechanism that weighs the information provided by the system according to the estimated reliability of the system.
+[330] [Normal] 5.2 Input Data Processing
+[331] [Normal] 5.2.1 Video Feed Simulation
+[332] [Normal] Since the installation of the cameras on the road infrastructure is not included in the project, the input layer for the cameras is simulated by utilizing pre-recorded videos of the road lanes. Four different videos are used for the four different lanes of the simulated intersection. All these videos are simultaneously processed by utilizing the threading module of Python. Each of these videos is assigned a separate thread for processing. The frames of each video are extracted by utilizing the OpenCV library's VideoCapture API. The frames are extracted at a specified interval. This is sufficient for the signal decision engine since the signal phase changes take place on timescales of seconds to tens of seconds. However, the interval can be increased to two or more frames per second in order to capture more frames in dense traffic conditions.
+[333] [Normal] 5.2.2 Frame Pre-Processing
+[334] [Normal] Each of these extracted frames then goes through a standard pre-processing pipeline before it is sent to the detection model. The frames are then resized to 640x640 pixels. Normalization is also carried out by mapping the pixel intensity to the range [0, 1]. Furthermore, a region of interest (ROI) mask is used to ensure that only the lane area in the frame is considered for object detection.
+[335] [Normal] 5.2.3 Map Input
+[336] [Normal] The map intelligence input module reads from a synthetic data source, which encodes per lane traffic conditions in the form of a time-indexed table. At each signal cycle, this module queries this data source by passing in the current simulated time of day (hour of day, day of week, weather condition flag.
+[338] [Normal] 5.3 Core System
+[339] [Normal] 5.3.1 Vehicle Detection Module
+[340] [Normal] The vehicle detection module employs a YOLOv8 model on a pre-processed frame for both lanes, which gives a vehicle count per lane along with class-wise information for detected vehicles. The YOLOv8 model detects bounding boxes, class, and confidence for detected vehicles.
+[342] [Normal] A confidence level is assigned to a detection in a particular lane, which is determined as the average confidence level of all valid detections in a frame. This is utilized by the fallback controller to determine the quality of camera input, where a low mean confidence level over multiple consecutive frames indicates a potential degradation in camera input for a particular lane, e.g., due to low light conditions in night-time, rain obstruction, and lens contamination, thereby invoking a higher map data weighting or fallback mode.
+[343] [Normal] 5.3.2 Ensemble Decision Engine
+[344] [Normal] Its responsibility is to calculate the optimal green phase for each lane by combining information from the vehicle count detected by the camera and the level of congestion detected by the map intelligence. The combination of the information from the two sensors is carried out by a weighted sum of the vehicle count detected by the camera and the level of congestion detected by the map intelligence. The weight of each of these inputs is dynamically changed depending on the confidence level of each of these inputs.
+[345] [Normal] 5.3.3 Fallback Controller
+[346] [Normal] The fallback controller monitors the detection confidence score of each lane continuously across frames. When the confidence score for any lane falls below a defined lower threshold for a sustained number of consecutive frames, the fallback controller transitions the system to an appropriate operating mode
+[347] [Normal] 5.3.4 Signal Allocation and Fairness
+[348] [Normal] The signal allocator takes in the green phase durations computed by the ensemble decision engine, which are then validated before they are sent to the simulation layer as a phase schedule. The validation checks include ensuring that the total sum of durations of all the phases is less than or equal to the total cycle time.
+[350] [Normal] 5.4 Simulation Layer
+[351] [Normal] In the simulation environment, the Python-based signal control program is executed at every time step. During this time, the following steps are executed in sequence. First, the current number of vehicles is retrieved from the detection module, which is applied to the current frame of the video. Second, the current congestion status is retrieved from the map intelligence module. Third, the decision module is executed to obtain the new green time. Fourth, the phase is validated with the help of the signal allocator module. Finally, the phase is sent to the SUMO simulation environment with the help of the TraCI command setPhase and setPhaseDuration.
+[353] [Normal] 5.5 Emergency Vehicle Prioritization
+[354] [Normal] Emergency vehicle prioritisation is implemented as a rule-based override layer that sits above the normal ensemble decision cycle. In the current Phase 1 implementation, emergency vehicle detection is based on the presence of a specific class label in the YOLOv8 output. The detection of a vehicle of a class labeled as an emergency vehicle (i.e., ambulance, fire truck, and police vehicle) in the ROI of any of the lanes triggers the priority override protocol immediately and suspends the adaptive signal cycle.
+[356] [Normal] 5.6 Workflow
+[357] [Normal] The end-to-end operational workflow of the proposed system, from video input to signal execution, is described in the below figure.
+[359] [Normal] Fig. 5.1: Proposed System Workflow Diagram
+[361] [Normal] CHAPTER û 6
+[362] [Normal] IMPLEMENTATION AND DISCUSSION
+[364] [Normal] 6.1 Implementation Environment
+[365] [Normal] The implementation of the proposed system is done in two different environments: a cloud-based training environment suitable for computationally expensive model training operations and a local development environment suitable for code development operations and testing. This two-environment implementation is a necessity due to hardware limitations of available local machines, which are not suitable for computationally expensive deep learning model training operations due to a lack of GPU support. Table 6.1 describes the complete hardware and software requirements and configuration.
+[368] [Normal] Table 6.1: Implementation Environment û Hardware and Software Configuration
+[370] [Normal] 6.2 Current Status
+[371] [Normal] The implementation work carried out so far corresponds to the vehicle detection module, which is the perceptual front-end of the proposed system. The following parts of the system have been implemented and tested:
+[373] [List Paragraph] Dataset acquisition and preparation
+[374] [List Paragraph] Model Training using YOLOv8 - The YOLOv8 model has been trained on the prepared dataset. The model has been trained on the acquired images. The Ultralytics YOLOv8 model has been trained on the prepared data. The model has been trained for 60 epochs on 2,700 images of 21 vehicle classes.
+[375] [List Paragraph] Model Evaluation
+[377] [Normal] 6.3 Preliminary Observations
+[378] [Normal] 6.3.1 Training Configuration
+[379] [Normal] The model architecture of the YOLOv8x model, according to the Ultralytics model summary, has 112 fused layers, 68,143,791 parameters, and 257.5 GFLOPs of computation per inference pass. The experiment was run for 60 epochs on 2,700 images using the default Ultralytics configuration for training YOLOv8 models.
+[380] [Normal] 6.3.2 Overall Model Performance
+[381] [Normal] The below table summarizes the performance of the model on each class
+[384] [Normal] Table 6.2: Per-Class Detection Performance of YOLOv8 Model (Test Set: 300 Images, 2568 Instances)
+[385] [Normal] 6.4 Challenges
+[386] [Normal] The challenges faced while implementing the preliminary stages of the project are:
+[387] [List Paragraph] Limited data-set and class imbalance
+[388] [List Paragraph] Hardware Constraints
+[389] [List Paragraph] Absence of Indian road condition data
+[390] [List Paragraph] Training duration constraint
+[392] [Normal] CHAPTER û 7
+[393] [Normal] CONCLUSION AND FUTURE WORKS
+[395] [Normal] 7.1 Summary
+[396] [Normal] This report describes the work done in Phase 1 towards addressing the problem of design and development of an Intelligent Urban Traffic Management System with Adaptive Signal Control, Map-Based Traffic Intelligence, and Vehicle Security. The work includes problem formulation, literature survey, system design, data preparation, and implementation and evaluation of the vehicle detection system, being the front-end of the system.
+[397] [Normal] The problem, as identified, is an established one with significant implications, since conventional fixed-cycle traffic signal systems are incapable of responding to the dynamic behavior of traffic in urban areas, resulting in systematic congestion, loss of green time, and no scope for vehicle security. The literature survey has also shown that, although significant progress has been made in adaptive traffic signal control, with successful implementations of systems using YOLO-based vehicle detection, reinforcement learning-based adaptive control, and Internet of Things-based systems, some critical issues remain to be addressed. None of the systems address issues such as integration of map-based traffic intelligence as an additional input to camera-based systems, formulation of an explicit fallback strategy for camera-based systems, and integration of adaptive traffic signal control and vehicle security using number plate-based systems.
+[399] [Normal] 7.2 Objectives for forth-coming phases
+[400] [Normal] The work carried out in Phase 1 is the foundation layer of the proposed system. The upcoming phases comprise two main tracks. One is the development of the adaptive signal control system and simulation integration. The other is the development of the vehicle security module.
+[408] [Normal] Table 7.1: Project Phase Roadmap
+[410] [Normal] REFERENCES
+[412] [Normal] Ashkanani, M.; AlAjmi, A.; Alhayyan, A.; Esmael, Z.; AlBedaiwi, M.; Nadeem, M. A Self-Adaptive Traffic Signal System Integrating Real-Time Vehicle Detection and License Plate Recognition for Enhanced Traffic Management.áInventionsá2025,á10, 14. https://doi.org/10.3390/inventions10010014
+[413] [Normal] K. D. S. A. Munasinghe, T. D. Waththegedara, I. R. Wickramasinghe, H. M. O. K. Herath and V. Logeeshan, "Smart Traffic Light Control System Based on Traffic Density and Emergency Vehicle Detection," 2022 Moratuwa Engineering Research (MERC), Moratuwa, Sri Lanka, 2022, pp. 1-6, doi: 10.1109/MERCon55799.2022.9906184.
+[414] [Normal] K. T. Y. Mahima, R. A. B. Abeygunawardana and T. N. D. S. Ginige, "Dynamic Traffic Light Controlling System Using Google Maps and IoT," 2020 From Innovation to Impact (FITI), Colombo, Sri Lanka, 2020, pp. 1-5, doi: 10.1109/FITI52050.2020.9424870.
+[415] [Normal] Junfeng Jiao & Huihai Wang û Forecasting Traffic Speed during Daytime from Google Street View Images using Deep Learning û Transportation Research Record: Journal of the Transportation Research Board (SAGE), 2023
+[416] [Normal] Ahmed Jaber Abougarair and Mohamed M. Edardar. 2021. Adaptive Traffic Light Dynamic Control Based on Road Traffic Signal from Google Maps. In The 7th International Conference on Engineering & MIS 2021 (ICEMIS'21). Association for Computing Machinery, New York, NY, USA, Article 13, 1û9. https://doi.org/10.1145/3492547.3492584
+[417] [Normal] Hossan, S., Nower, N. Fog-based dynamic traffic light control system for improving public transport. Public Transp 12, 431û454 (2020). https://doi.org/10.1007/s12469-020-00235-z
+[418] [Normal] Deeksha Jain, T. V., Mahesh, N., & Suhas, K. C. (2024). Machine Learning-Based Adaptive Traffic Signal System. International Journal of Research Publication and Reviews, 5(11), 1750û1756. https://doi.org/10.55248/gengpi.5.1124.3225
+[419] [Normal] R. R. Raj, R. Shanker, and M. Maranco, ôDynamic AI Traffic Signal System for Real-Time Traffic Management Using Pygame and YOLO V8,ö in Proc. 1st Int. Conf. Research and Development in Information, Communication, and Computing Technologies (ICRDICCTÆ25), vol. 4, pp. 300û310, 2025, doi:10.5220/0013912100004919.
+[420] [Normal] Zerroug, R. (2024). Adaptive and Dynamic Smart Traffic Light System for Efficient Urban Traffic Control. IET Smart Cities Conference Papers. (Exact proceedings and page numbers unavailable from metadata).
+[421] [Normal] AlMulla, K.; Ashkanani, S.; Hassan, F.; AlMesbahi, H.; Alazmi, M.; Nadeem, M. IoT-based Adaptive Traffic Signal Controller to Optimize the Flow of Traffic and Reduce Congestion. In Proceedings of the 2024 Mediterranean Smart Cities Conference (MSCC), Tetuan, Morocco, 2û4 May 2024; IEEE: Piscataway, NJ, USA, 2024; pp. 1û6. [Google Scholar]
+[422] [Normal] Al-Hasan, T.M.; Bonnefille, V.; Bensaali, F. Enhanced YOLOv8-Based System for Automatic Number Plate Recognition. Technologies 2024, 12, 164. [Google Scholar] [CrossRef]
+[423] [Normal] H. C. Lam, R. T. K. Wong, M. B. Jasser, H. N. Chua and B. Issa, "Multi-Junction Traffic Light Control System with Reinforcement Learning in Sunway Smart City," 2024 IEEE International Conference on Automatic Control and Intelligent Systems (I2CACIS), Shah Alam, Malaysia, 2024, pp. 445-450, doi: 10.1109/I2CACIS61270.2024.10649841.
+[424] [Normal] S. M. Putney, M. S. Hefeida and A. K. Srivastava, "Congestion-Based Traffic Control with Dynamic Algorithms and Supervised Machine Learning," 2025 IEEE World AI IoT Congress (AIIoT), Seattle, WA, USA, 2025, pp. 0932-0939, doi: 10.1109/AIIoT65859.2025.11105275.
+[425] [Normal] Seifivand, S.M., Asghari, P., Javadi, H.H.S. et al. Optimizing and Managing the Lighting Time of the Traffic Light Using the Reinforcement Learning System Based on Fuzzy Logic and Training the System with Evolutionary Algorithms. Int. J. ITS Res. 23, 1125û1144 (2025). https://doi.org/10.1007/s13177-025-00504-w
+[426] [Normal] Marantz, Z. Redefining Traffic Light Timing Optimality: A Novel Pricing Mechanism that Operates at the Pareto Frontier. Int. J. ITS Res. 23, 2232û2251 (2025). https://doi.org/10.1007/s13177-025-00570-0
+[427] [Normal] L. F. P. de Oliveira, L. T. Manera and P. D. G. D. Luz, "Development of a Smart Traffic Light Control System With Real-Time Monitoring," in IEEE Internet of Things Journal, vol. 8, no. 5, pp. 3384-3393, 1 March1, 2021, doi: 10.1109/JIOT.2020.3022392.
+[428] [Normal] Sainath Baswade, Kaniska Ghosh, Bhargab Maitra û Prediction of Travel Time Using Google API and Assessment of Traffic Congestion Levels on Urban Road Segments in Kolkata City û Proceedings of the Eastern Asia Society for Transportation Studies, Vol. 13 (2021)
+[429] [Normal] Tong Wang, J. Cao & A. Hussain û Adaptive Traffic Signal Control for Large-scale Scenario with Cooperative Group-based Multi-agent Reinforcement Learning û Transportation Research Part C: Emerging Technologies, Volume 125, 2021 (Elsevier)
+[430] [Normal] S.K. Abbas et al. û Vision Based Intelligent Traffic Light Management System Using Faster R-CNN û CAAI Transactions on Intelligence Technology (Wiley), 2024
+[431] [Normal] Rashed, A.H. The impacts of unsustainable urbanization on the environment. In Sustainable Regional Planning; IntechOpen: London, UK, 2023. [Google Scholar]
+[432] [Normal] AlRukaibi, F. The impact of congestion charging technique on traffic flow and atmospheric pollution in Kuwait city. J. Eng. Res. 2021, 9, 51û62. [Google Scholar] [CrossRef]
+[433] [Normal] Lakhouili, A.; Essoufi, E.H. Cooperative Traffic Signal Control of n-intersections Using a Double Deep Q-Network Agent. Int. J. Intell. Eng. Syst. 2022, 15, 555. [Google Scholar]

@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Judicial Cortex — Block Flow Architecture</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: "Times New Roman", Times, serif;
+            background: #fff;
+            display: flex;
+            justify-content: center;
+            padding: 30px 10px;
+        }
+        .page { width: 960px; }
+        h1 { text-align: center; font-size: 17px; font-weight: 700; margin-bottom: 4px; letter-spacing: .4px; }
+        .sub { text-align: center; font-size: 11px; color: #666; margin-bottom: 30px; font-style: italic; }
+
+        /* ── Row containers ── */
+        .row { display: flex; align-items: center; justify-content: center; margin-bottom: 6px; }
+        .row.gap { margin-bottom: 18px; }
+
+        /* ── Blocks ── */
+        .block {
+            border: 1.6px solid #222;
+            border-radius: 4px;
+            padding: 10px 14px;
+            text-align: center;
+            background: #fff;
+            min-width: 105px;
+            position: relative;
+        }
+        .block .label { font-weight: 700; font-size: 11.5px; color: #111; }
+        .block .tech { font-size: 9px; color: #777; margin-top: 2px; font-style: italic; }
+        .block.dark { background: #222; color: #fff; }
+        .block.dark .label { color: #fff; }
+        .block.dark .tech { color: #bbb; }
+        .block.grey { background: #f2f2f2; }
+        .block.thick { border-width: 2.4px; }
+        .block.round { border-radius: 50px; }
+        .block.diamond {
+            border: none; background: none; min-width: auto; padding: 0;
+        }
+        .diamond-inner {
+            width: 90px; height: 90px;
+            border: 1.6px solid #222;
+            transform: rotate(45deg);
+            display: flex; align-items: center; justify-content: center;
+            background: #fff;
+        }
+        .diamond-inner span { transform: rotate(-45deg); font-size: 10px; font-weight: 700; text-align: center; line-height: 1.2; }
+
+        /* ── Arrows ── */
+        .arrow {
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 6px; color: #333; font-size: 18px; font-weight: 700;
+        }
+        .arrow.down {
+            margin: 0; font-size: 18px;
+            display: flex; justify-content: center; width: 100%;
+        }
+        .arrow svg { display: block; }
+
+        /* ── Section headers ── */
+        .section-bar {
+            display: flex; align-items: center; margin-bottom: 12px; margin-top: 8px;
+        }
+        .section-bar .line { flex: 1; height: 1px; background: #bbb; }
+        .section-bar .tag {
+            padding: 3px 16px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: #fff;
+            background: #333;
+            border-radius: 3px;
+            margin: 0 12px;
+        }
+
+        /* ── Parallel columns ── */
+        .parallel { display: flex; gap: 40px; justify-content: center; align-items: flex-start; }
+        .col { display: flex; flex-direction: column; align-items: center; }
+
+        /* ── Mode badge ── */
+        .mode-row { display: flex; gap: 16px; justify-content: center; margin-top: 4px; margin-bottom: 4px; }
+        .badge {
+            border: 1.4px solid #333;
+            border-radius: 20px;
+            padding: 5px 18px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .5px;
+        }
+        .badge.a { background: #222; color: #fff; }
+        .badge.b { background: #fff; color: #222; }
+
+        /* ── Vertical connector ── */
+        .vline { width: 1.6px; height: 18px; background: #333; margin: 0 auto; position: relative; }
+        .vline::after {
+            content: '';
+            position: absolute; bottom: -5px; left: -3.5px;
+            width: 0; height: 0;
+            border-left: 4.5px solid transparent;
+            border-right: 4.5px solid transparent;
+            border-top: 6px solid #333;
+        }
+
+        /* ── Horizontal connector ── */
+        .harrow { display: flex; align-items: center; margin: 0 4px; }
+        .hline { width: 28px; height: 1.6px; background: #333; position: relative; }
+        .hline::after {
+            content: '';
+            position: absolute; right: -5px; top: -3.5px;
+            width: 0; height: 0;
+            border-top: 4.5px solid transparent;
+            border-bottom: 4.5px solid transparent;
+            border-left: 6px solid #333;
+        }
+
+        /* ── Flow step numbers ── */
+        .step-num {
+            position: absolute; top: -8px; left: -8px;
+            width: 18px; height: 18px;
+            background: #333; color: #fff;
+            border-radius: 50%;
+            font-size: 9px; font-weight: 700;
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        .output-group {
+            border: 1.4px dashed #999;
+            border-radius: 6px;
+            padding: 14px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+        .output-group .og-label {
+            font-size: 9px; font-weight: 700; letter-spacing: 1px;
+            text-transform: uppercase; color: #888; margin-bottom: 4px;
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+    <h1>Judicial Cortex — System Architecture (Block Flow)</h1>
+    <div class="sub">AI-Powered Legal Knowledge Retrieval System &bull; Retrieval-Augmented Generation (RAG)</div>
+
+    <!-- ════════ SECTION: DATA INPUT ════════ -->
+    <div class="section-bar">
+        <div class="line"></div>
+        <div class="tag">1 &mdash; Data Input</div>
+        <div class="line"></div>
+    </div>
+
+    <div class="row">
+        <div class="block grey" style="position:relative;">
+            <span class="step-num">1</span>
+            <div class="label">Legal Documents</div>
+            <div class="tech">PDF / JSON / TXT</div>
+            <div class="tech">Constitution, IPC, CPC, CrPC</div>
+        </div>
+        <div class="harrow"><div class="hline"></div></div>
+        <div class="block" style="position:relative;">
+            <span class="step-num">2</span>
+            <div class="label">Text Extraction</div>
+            <div class="tech">PyMuPDF (fitz)</div>
+            <div class="tech">ingest.py</div>
+        </div>
+        <div class="harrow"><div class="hline"></div></div>
+        <div class="block" style="position:relative;">
+            <span class="step-num">3</span>
+            <div class="label">Text Chunking</div>
+            <div class="tech">LangChain</div>
+            <div class="tech">RecursiveCharacterTextSplitter</div>
+            <div class="tech">500 chars / 100 overlap</div>
+        </div>
+        <div class="harrow"><div class="hline"></div></div>
+        <div class="block" style="position:relative;">
+            <span class="step-num">4</span>
+            <div class="label">Embedding</div>
+            <div class="tech">sentence-transformers</div>
+            <div class="tech">all-MiniLM-L6-v2</div>
+            <div class="tech">384-dim vectors</div>
+        </div>
+    </div>
+
+    <div class="vline" style="margin-top: 2px;"></div>
+
+    <!-- ════════ SECTION: STORAGE ════════ -->
+    <div class="section-bar">
+        <div class="line"></div>
+        <div class="tag">2 &mdash; Vector Storage</div>
+        <div class="line"></div>
+    </div>
+
+    <div class="row gap">
+        <div class="block dark thick" style="padding:14px 30px; position:relative;">
+            <span class="step-num" style="background:#fff;color:#222;">5</span>
+            <div class="label" style="font-size:14px;">ChromaDB &mdash; Vector Database</div>
+            <div class="tech" style="color:#aaa;">Persistent Storage &bull; HNSW Indexing &bull; Cosine Similarity</div>
+            <div class="tech" style="color:#aaa;">Collection: lawyr_legal_docs &bull; vector_store.py</div>
+        </div>
+    </div>
+
+    <div class="vline"></div>
+
+    <!-- ════════ SECTION: RETRIEVAL ════════ -->
+    <div class="section-bar">
+        <div class="line"></div>
+        <div class="tag">3 &mdash; Query &amp; Retrieval</div>
+        <div class="line"></div>
+    </div>
+
+    <div class="row">
+        <div class="block round grey" style="position:relative;">
+            <span class="step-num">6</span>
+            <div class="label">User Query</div>
+            <div class="tech">Natural Language</div>
+            <div class="tech">main.py (CLI)</div>
+        </div>
+        <div class="harrow"><div class="hline"></div></div>
+        <div class="block" style="position:relative;">
+            <span class="step-num">7</span>
+            <div class="label">Query Embedding</div>
+            <div class="tech">all-MiniLM-L6-v2</div>
+            <div class="tech">embeddings.py</div>
+        </div>
+        <div class="harrow"><div class="hline"></div></div>
+        <div class="block" style="position:relative;">
+            <span class="step-num">8</span>
+            <div class="label">Vector Search</div>
+            <div class="tech">Top-K (k=5)</div>
+            <div class="tech">Cosine Similarity</div>
+            <div class="tech">vector_store.py</div>
+        </div>
+        <div class="harrow"><div class="hline"></div></div>
+        <div class="block" style="position:relative;">
+            <span class="step-num">9</span>
+            <div class="label">Context Assembly</div>
+            <div class="tech">Source + Page + Score</div>
+            <div class="tech">query.py</div>
+        </div>
+    </div>
+
+    <div class="vline"></div>
+
+    <!-- ════════ SECTION: GENERATION ════════ -->
+    <div class="section-bar">
+        <div class="line"></div>
+        <div class="tag">4 &mdash; Response Generation</div>
+        <div class="line"></div>
+    </div>
+
+    <div class="mode-row">
+        <div class="badge a">LAWYER MODE</div>
+        <div class="badge b">CITIZEN MODE</div>
+    </div>
+    <div style="text-align:center; font-size:9px; color:#999; margin-bottom:6px; font-style:italic;">prompts.py &mdash; Dual system prompts</div>
+
+    <div class="vline" style="height:12px;"></div>
+
+    <div class="row">
+        <div class="block thick" style="padding:12px 28px; position:relative;">
+            <span class="step-num">10</span>
+            <div class="label" style="font-size:13px;">LLM Generation</div>
+            <div class="tech">OpenAI GPT-4o-mini</div>
+            <div class="tech">temperature = 0.3 &bull; max_tokens = 2000</div>
+            <div class="tech">query.py &rarr; openai.ChatCompletion</div>
+        </div>
+    </div>
+
+    <div class="vline"></div>
+
+    <!-- ════════ SECTION: OUTPUT ════════ -->
+    <div class="section-bar">
+        <div class="line"></div>
+        <div class="tag">5 &mdash; Output</div>
+        <div class="line"></div>
+    </div>
+
+    <div class="row">
+        <div class="output-group">
+            <div class="og-label">Response Package</div>
+            <div style="display:flex; gap:14px;">
+                <div class="block grey" style="min-width:140px;">
+                    <div class="label">Legal Response</div>
+                    <div class="tech">Structured Analysis /</div>
+                    <div class="tech">Plain-Language Guidance</div>
+                </div>
+                <div class="block grey" style="min-width:130px;">
+                    <div class="label">Source Citations</div>
+                    <div class="tech">Document + Page</div>
+                    <div class="tech">Relevance Score</div>
+                </div>
+                <div class="block grey" style="min-width:100px;">
+                    <div class="label">Metadata</div>
+                    <div class="tech">Model Used</div>
+                    <div class="tech">Query Mode</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ════════ TECH STACK SUMMARY ════════ -->
+    <div style="margin-top:28px; border-top: 1px solid #ddd; padding-top: 14px;">
+        <div style="text-align:center; font-size:10px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:#999; margin-bottom:10px;">Technology Stack</div>
+        <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+            <div class="block" style="min-width:auto; padding:5px 12px; border-color:#bbb;">
+                <div class="label" style="font-size:9px;">Python 3.11+</div>
+            </div>
+            <div class="block" style="min-width:auto; padding:5px 12px; border-color:#bbb;">
+                <div class="label" style="font-size:9px;">LangChain 0.3</div>
+            </div>
+            <div class="block" style="min-width:auto; padding:5px 12px; border-color:#bbb;">
+                <div class="label" style="font-size:9px;">OpenAI API</div>
+            </div>
+            <div class="block" style="min-width:auto; padding:5px 12px; border-color:#bbb;">
+                <div class="label" style="font-size:9px;">ChromaDB 0.5</div>
+            </div>
+            <div class="block" style="min-width:auto; padding:5px 12px; border-color:#bbb;">
+                <div class="label" style="font-size:9px;">sentence-transformers</div>
+            </div>
+            <div class="block" style="min-width:auto; padding:5px 12px; border-color:#bbb;">
+                <div class="label" style="font-size:9px;">PyMuPDF</div>
+            </div>
+            <div class="block" style="min-width:auto; padding:5px 12px; border-color:#bbb;">
+                <div class="label" style="font-size:9px;">python-dotenv</div>
+            </div>
+        </div>
+    </div>
+
+</div>
+</body>
+</html>

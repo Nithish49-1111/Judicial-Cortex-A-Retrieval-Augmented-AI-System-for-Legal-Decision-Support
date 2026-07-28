@@ -1,0 +1,109 @@
+
+=== TABLE 0 ===
+  Row 0: ['CHAPTER NO.', 'TITLE', 'PAGE NO.']
+  Row 1: ['', 'Abstract', 'iv']
+  Row 2: ['', 'List of Tables', 'viii']
+  Row 3: ['', 'List of Figures', 'ix']
+  Row 4: ['', 'List of Symbols and Abbreviations', 'x']
+  Row 5: ['1', 'INTRODUCTION', '1']
+  Row 6: ['', '1.1 SIGNIFICANCE OF TRAFFIC REGULATIONS AND CONSEQUENCES OF NON-COMPLIANCE', '1']
+  Row 7: ['', '1.2 PROJECT RATIONALE', '1']
+  Row 8: ['', '1.3 SCOPE AND LIMITATIONS', '2']
+  Row 9: ['', '1.4 DATASET SYNOPSIS', '2']
+  Row 10: ['', '1.5 ARCHITECTURAL FRAMEWORK AND FEATURE EXTRACTION METHODOLOGY', '3']
+  Row 11: ['', '1.6 THE PIVOTAL FUNCTION OF VISION TRANSFORMERS IN INFRACTION IDENTIFICATION', '3']
+  Row 12: ['', '1.7 CHALLENGES ADDRESSED IN ANTECEDENT PARADIGMS', '4']
+  Row 13: ['', '1.8 BENEFITS OF PREEMPTIVE INFRACTION IDENTIFICATION', '4']
+  Row 14: ['', '1.9 SYSTEM MODULES OVERVIEW', '']
+  Row 15: ['', '1.10 VIT SELF-ATTENTION MECHANISM', '5']
+  Row 16: ['', '1.11 TRAINING PROTOCOL, VALIDATION AND EMPIRICAL OUTCOMES', '7']
+  Row 17: ['2', 'LITERATURE REVIEW', '7']
+  Row 18: ['', '2.1 OVERVIEW OF EXISTING RESEARCH IN TRAFFIC VIOLATION DETECTION', '7']
+  Row 19: ['', '2.2 TRADITIONAL CNN-BASED APPROACHES', '7']
+  Row 20: ['', '2.3 EMERGENCE OF TRANSFORMER-BASED APPROACHES', '8']
+  Row 21: ['', '2.4 HYBRID CNN-TRANSFORMER MODELS', '8']
+  Row 22: ['', '2.5 LIMITATIONS OF CURRENT TECHNIQUES', '9']
+  Row 23: ['', '2.5.1 Limitations Of CNN-Based Approaches', '9']
+  Row 24: ['', '2.5.2 Limitations Of Pure Transformer Models', '10']
+  Row 25: ['', '2.5.3 Limitations Of Existing Hybrid Systems', '10']
+  Row 26: ['', '2.5.4 Challenges In Multi-Task Learning And Real-Time Performance', '11']
+  Row 27: ['', '2.6 RESEARCH GAP AND NEED FOR THE PROPOSED SYSTEM', '11']
+  Row 28: ['3', 'DATASET DESCRIPTION', '13']
+  Row 29: ['', '3.1 OVERVIEW OF THE DATASET', '13']
+  Row 30: ['', '3.2 SUPPLEMENTARY USE OF BDD100K DATASET FOR OBJECT DETECTION PRE-TRAINING', '13']
+  Row 31: ['', '3.3 DATASET COMPOSITION AND CLASS DISTRIBUTION', '14']
+  Row 32: ['', '3.4 ANNOTATION METHODOLOGY AND GROUND TRUTH CREATION', '15']
+  Row 33: ['', '3.5 CHALLENGES REPRESENTED IN THE DATASET', '15']
+  Row 34: ['', '3.6 DATASET PREPROCESSING AND AUGMENTATION PIPELINE', '15']
+  Row 35: ['', '3.7 DATASET PARTITIONING AND SPLITTING', '16']
+  Row 36: ['4', 'BACKGROUND', '18']
+  Row 37: ['', '4.1 CONVOLUTIONAL NEURAL NETWORKS (CNNS)', '18']
+  Row 38: ['', '4.2 OBJECT DETECTION IN DEEP LEARNING', '18']
+  Row 39: ['', '4.3 EVOLUTION OF YOLO MODELS', '19']
+  Row 40: ['', '4.4 VISION TRANSFORMERS (VIT)', '19']
+  Row 41: ['', '4.5 SELF ATTENTION MECHANISM', '20']
+  Row 42: ['', '4.6 HYBRID CNN-TRANSFORMER ARCHITECTURES', '21']
+  Row 43: ['', '4.7 DEEP LEARNING FRAMEWORKS USED IN THE PROJECT', '21']
+  Row 44: ['', '4.8 CHALLENGES IN TRAFFIC VIOLATION DETECTION AND MONITORING SYSTEMS', '22']
+  Row 45: ['5', 'METHODOLOGY', '23']
+  Row 46: ['', '5.1 OVERVIEW OF THE PROPOSED SYSTEM', '23']
+  Row 47: ['', '5.2 INPUT DATA PROCESSING', '24']
+  Row 48: ['', '5.3 DATA PREPROCESSING', '24']
+  Row 49: ['', '5.4 MODEL ARCHITECTURE – YOLOV8N DETECTION MODULE', '25']
+  Row 50: ['', '5.5 FEATURE AGGREGATION', '26']
+  Row 51: ['', '5.6 VISION TRANSFORMER FOR CONTEXTUAL LEARNING', '26']
+  Row 52: ['', '5.7 CONFIDENCE REFINEMENT AND RULE-BASED VIOLATION ENGINE', '27']
+  Row 53: ['', '5.8 TRAINING PROCEDURE', '28']
+  Row 54: ['', '5.9 LOSS FUNCTIONS AND OUTPUT GENERATION', '28']
+  Row 55: ['6', 'EVALUATION METRICS', '29']
+  Row 56: ['', '6.1 OVERVIEW OF EVALUATION METRICS IN OBJECT DETECTION', '29']
+  Row 57: ['', '6.2 INTERSECTION OVER UNION', '29']
+  Row 58: ['', '6.3 PRECISION AND RECALL', '30']
+  Row 59: ['', '6.4 F1-SCORE', '30']
+  Row 60: ['', '6.5 AVERAGE PRECISION (AP) AND MEAN AVERAGE PRECISION (MAP)', '31']
+  Row 61: ['', '6.6 ABLATION STUDY METRICS', '31']
+  Row 62: ['7', 'EXPERIMENTAL RESULTS', '33']
+  Row 63: ['', '7.1 EXPERIMENTAL SETUP', '33']
+  Row 64: ['', '7.2 IMPLEMENTATION ENVIRONMENT AND MODEL TRAINING', '33']
+  Row 65: ['', '7.3 PERFORMANCE EVALUATION RESULTS', '33']
+  Row 66: ['', '7.4 COMPARISON WITH EXISTING MODELS', '34']
+  Row 67: ['', '7.5 ANALYSIS OF DETECTION RESULTS', '35']
+  Row 68: ['', '7.6 DISCUSSION OF PERFORMANCE IMPROVEMENTS', '36']
+  Row 69: ['8', 'CONCLUSION AND FUTURE WORK', '38']
+  Row 70: ['', '8.1 CONCLUSION', '38']
+  Row 71: ['', '8.2 FUTURE WORK', '39']
+  Row 72: ['9', 'REFERENCES', '40']
+
+=== TABLE 1 ===
+  Row 0: ['TABLE NO.', 'TITLE', 'PAGE NO.']
+  Row 1: ['3.1', 'Composition of Datasets Used in the Project', '15']
+  Row 2: ['3.2', 'Dataset Split Distribution', '17']
+  Row 3: ['5.1', 'Feature Aggregation Components', '27']
+  Row 4: ['5.2', 'Training Hyperparameters', '28']
+
+=== TABLE 2 ===
+  Row 0: ['FIGURE NO.', 'TITLE', 'PAGE NO.']
+  Row 1: ['5.1', 'Proposed System Architecture', '24']
+  Row 2: ['7.1', 'Model Comparison on Traffic Violation Detection Task', '35']
+
+
+=== SECTIONS/HEADINGS ===
+[25] [Heading 2] BONAFIDE CERTIFICATE
+[55] [Heading 2] DECLARATION BY THE CANDIDATE
+[85] [Heading 1] ABSTRACT
+[131] [Heading 2] TABLE OF CONTENTS
+[219] [Heading 1] CHAPTER-1
+[223] [Heading 1] CHAPTER-2
+[224] [Heading 1] LITERATURE REVIEW
+[246] [Heading 1] CHAPTER 3
+[266] [Heading 1] CHAPTER 4
+[287] [Heading 1] CHAPTER-5
+[288] [Heading 1] METHODOLOGY
+[382] [Heading 1] REFERENCES(IEEE Format)
+[384] [Heading 1] Example
+
+
+=== IMAGES ===
+Image: media/image1.jpeg
+Image: media/image2.jpeg
+Image: media/image3.png

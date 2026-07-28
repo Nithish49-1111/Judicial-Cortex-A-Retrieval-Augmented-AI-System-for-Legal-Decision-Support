@@ -1,0 +1,930 @@
+=== PAGE 1 ===
+Performance and Security Analysis of Quantum Key
+Distribution Protocols in Noisy Quantum Channels
+A PROJECT REPORT
+Submitted to
+Amrita Vishwa Vidyapeetham
+in partial fulfillment for the award of the degree of
+BACHELOR OF TECHNOLOGY IN COMPUTER SCIENCE
+AND ENGINEERING
+By
+S.P Shaktivell Sunder
+CH.SC.U4CSE23047
+Pranav S
+CH.SC.U4CSE23043
+Supervisor
+Dr. S. Sountharrajan
+AMRITA VISHWA VIDYAPEETHAM
+AMRITA SCHOOL OF COMPUTING
+CHENNAI – 601103
+April & 2026
+
+=== PAGE 2 ===
+APPENDIX 2a
+BONAFIDE CERTIFICATE
+Certified that this project report “Performance and Security Anal-
+ysis of Quantum Key Distribution Protocols in Noisy Quantum
+Channels” is the bonafide work of “S,P Shaktivell Sunder,Pranav S”
+who carried out the project work under my supervision.
+SIGNATURE
+Dr. S. Baghavathi Priya
+CHAIRPERSON
+Department of CSE.
+Amrita School of Computing
+Chennai.
+SIGNATURE
+Dr. S. Sountharrajan
+SUPERVISOR
+Associate Professor,Dept. of CSE
+.Amrita School of Computing
+Chenai
+EXAMINER 1
+EXAMINER 2
+
+=== PAGE 3 ===
+APPENDIX 3
+DECLARATION BY THE CANDIDATE
+I declare that the report entitled “Performance and Security Anal-
+ysis of Quantum Key Distribution Protocols in Noisy Quantum
+Channels” submitted by me for the degree of Bachelor of Engineering is
+the record of the project work carried out by me under the guidance of
+“Dr. S. Sountharrajan” and this work has not formed the basis for the
+award of any degree, diploma, associateship, fellowship, titled in this or
+any other University or other similar institution of higher learning.
+SIGNATURE
+Pranav S
+(Reg. No. CH.SC.U4CSE23043)
+AMRITA VISHWA VIDYAPEETHAM
+AMRITA SCHOOL OF COMPUTING
+CHENNAI – 601103
+
+=== PAGE 4 ===
+ABSTRACT
+Quantum Key Distribution (QKD) provides theoretically uncondi-
+tional security based on the fundamental principles of quantum mechan-
+ics; however, its practical implementation is significantly affected by quan-
+tum noise present in real communication channels. This study presents a
+comparative performance analysis of three widely adopted QKD proto-
+cols—BB84, B92, and E91—under realistic noisy conditions. The impact
+of both individual and combined quantum noise channels, including depo-
+larizing, dephasing, amplitude damping, and thermal noise, is systemati-
+cally investigated.
+Using simulation-based modeling, we evaluate the degradation of key
+performance metrics such as Quantum Bit Error Rate (QBER) and secret
+key generation rate across varying noise strengths. The results reveal dis-
+tinct protocol-specific resilience characteristics and identify critical noise
+thresholds beyond which secure key generation becomes infeasible.
+This comparative assessment provides practical insights into protocol
+robustness and offers guidance for selecting appropriate QKD schemes for
+deployment in noisy quantum communication environments.
+Keywords: Quantum Key Distribution, QBER, Quantum Noise, BB84,
+B92, E91, Secret Key Rate
+iii
+
+=== PAGE 5 ===
+ACKNOWLEDGEMENT
+This project work would not have been possible without the contribu-
+tion of many people. It gives me immense pleasure to express my profound
+gratitude to our honorable Chancellor Sri Mata Amritanandamayi Devi,
+for her blessings and for being a source of inspiration. I am indebted to
+extend my gratitude to our Administrative Director, Swami Vinayamri-
+tananda Puri and Campus Director, Mr. I B Manikantan Amrita School
+of Computing and Engineering, for facilitating us all the facilities and
+extended support to gain valuable education and learning experience.
+I register my special thanks to Dr. V. Jayakumar, Principal Amrita
+School of Computing and Engineering for the support given to me in the
+successful conduct of this project. I wish to express my sincere gratitude
+to Dr. S.Baghavathi Priya, Chairperson, ,Dr.S.Natarajan, Program Chair
+and to my supervisor Dr.S.Sountharrajan, Department of Computer
+Science and Engineering for their inspiring guidance, personal involvement
+and constant encouragement during the entire course of this work.
+I am grateful to Project Coordinator, Review Panel Members and the
+entire faculty of the Department of Computer Science & Engineering, for
+their constructive criticisms and valuable suggestions which have been a
+rich source to improve the quality of this work.
+Pranav S
+(Reg. No. CH.SC.U4CSE23043)
+iv
+
+=== PAGE 6 ===
+TABLE OF CONTENTS
+CHAPTER
+NO.
+TITLE
+PAGE
+NO.
+Abstract
+iii
+List of Tables
+vii
+List of Figures
+viii
+List of Symbols and Abbreviations
+ix
+1
+INTRODUCTION
+1
+1.1 Background of Study
+1
+1.2 Problem Statement
+1
+1.3 Significance of the Study
+2
+1.4 Objectives
+2
+1.5 Scope of Work
+3
+1.6 Report Organization
+3
+2
+LITERATURE REVIEW
+5
+2.1 Overview of Quantum Key Distribution Proto-
+cols
+5
+2.2 Noise in Quantum Communication Channels
+6
+2.3 Security Analysis and Attack Models
+7
+2.4 Practical Implementations and Deployment
+Challenges
+8
+2.5 Enhancement Techniques for Performance
+9
+2.6 Post-processing and Key Reconciliation
+9
+2.7 Discussion and Identified Research Gap
+10
+3
+PROBLEM STATEMENT AND METHODOL-
+OGY
+11
+3.1 Refined Problem Statement
+11
+3.2 Research Gap
+11
+v
+
+=== PAGE 7 ===
+CHAPTER
+NO.
+TITLE
+PAGE
+NO.
+3.3 Project Objectives
+12
+3.4 Proposed Methodology
+12
+3.5 Project Plan (Gantt Chart)
+13
+4
+SYSTEM DESIGN AND APPROACH
+14
+4.1 System Overview
+14
+4.2 System Architecture
+14
+4.3 Workflow Description
+15
+4.4 Noise Modeling Approach
+16
+4.5 Protocol Evaluation Strategy
+17
+4.6 Discussion of Design Approach
+17
+5
+EXPECTED OUTCOMES AND ANALYSIS
+20
+5.1 Expected Behaviour of QKD Protocols
+20
+5.2 Impact of Noise on System Performance
+20
+5.3 Protocol-wise Expected Performance
+21
+5.4 Comparative Analysis Expectations
+22
+5.5 Practical Implications
+22
+5.6 Summary
+22
+6
+CONCLUSION AND FUTURE WORK
+24
+6.1 Conclusion
+24
+6.2 Objectives for Phase II
+24
+6.3 Objectives for Phase III
+25
+6.4 Future Work
+25
+LIST OF REFERENCES
+64
+vi
+
+=== PAGE 8 ===
+LIST OF TABLES
+TABLE NO.
+TITLE
+PAGE
+NO.
+1.1
+Comparison of QKD Protocols
+5
+vii
+
+=== PAGE 9 ===
+LIST OF FIGURES
+FIGURE NO.
+TITLE
+PAGE
+NO.
+3.5
+Project Timeline (Gantt Chart)
+13
+4.1
+System Architecture for QKD under Noisy Quan-
+tum Channels
+15
+4.2
+Workflow of QKD Simulation under Noisy Condi-
+tions
+18
+4.3
+Modeling of Quantum Noise using Kraus Opera-
+tors
+19
+viii
+
+=== PAGE 10 ===
+SPECIMEN 9
+LIST OF SYMBOLS AND ABBREVIATIONS
+ML
+-
+Machine Learning
+CNN
+-
+Convolutional Neural Network
+LAN
+-
+Local Area Network
+DP
+-
+Dynamic Programming
+QKD
+-
+Quantum Key Distribution
+BB84
+-
+Bennett and Brassard 1984 Protocol
+B92
+-
+Bennett 1992 Protocol
+E91
+-
+Ekert 1991 Protocol
+QBER
+-
+Quantum Bit Error Rate
+CV-QKD
+-
+Continuous Variable Quantum Key Distribu-
+tion
+DSP
+-
+Digital Signal Processing
+ix
+
+=== PAGE 11 ===
+CHAPTER 1
+INTRODUCTION
+1.1
+Background of Study
+Quantum Key Distribution is an advanced cryptography technology that uses the basic
+principles of quantum mechanics to satisfy the security requirements for communication
+between two parties. Unlike other cryptography technologies, which use the computa-
+tional difficulty of the algorithm to provide security, Quantum Key Distribution uses
+information-theoretic security, which means that any attempts to intercept the commu-
+nication can be detected.
+Quantum Key Distribution uses the transmission of qubits over a quantum channel.
+The basic principles of quantum mechanics ensure that any attempts to intercept the
+qubits will disturb the qubits.
+The disturbance in the qubits can be easily detected
+by the communicating parties, who can either choose to ignore the data or close the
+communication session.
+Quantum Key Distribution protocols have been developed and analyzed. These
+protocols provide the foundation for the security requirements in Quantum Key Distri-
+bution.
+Some of the popular Quantum Key Distribution protocols include the BB84
+protocol, which uses non-orthogonal quantum states to satisfy the security requirements.
+Another popular protocol used in Quantum Key Distribution is the B92 protocol, which
+uses the application of quantum states. The E91 protocol, which uses the phenomenon
+of entangled states, is another popular protocol used in Quantum Key Distribution.
+However, the application of Quantum Key Distribution is facing many challenges
+because of the presence of noise in the quantum channel. The presence of decoherence
+in the quantum channel, which is caused by the environment, affects the performance of
+Quantum Key Distribution.
+1.2
+Problem Statement
+However, despite the high security of QKD systems from a theoretical point of view, the
+performance of these systems is affected by different types of noise present in quantum
+communication channels. In actual quantum communication systems, quantum systems
+behave like an open system, which means they interact with the environment. This causes
+decoherence in quantum states, resulting in errors in quantum communication systems.
+1
+
+=== PAGE 12 ===
+Different types of noise, such as depolarizing noise, phase damping noise, amplitude
+damping noise, and environmental noise, affect quantum systems. All these types of noise
+have a direct impact on the reliability of QKD systems, hence affecting the efficiency of
+QKD protocols.
+The limitation of different studies on QKD systems is that different types of noise
+have been considered in these studies. In these studies, each type of noise has been consid-
+ered independently. Even though these studies have provided a theoretical understanding
+of different types of noise, these studies cannot be considered a true representation of ac-
+tual quantum communication systems because different types of noise are simultaneously
+present in quantum communication channels. Thus, performance evaluation of QKD sys-
+tems considering single noise models can lead to a conclusion that is quite different from
+actual QKD systems.
+1.3
+Significance of the Study
+The study on the impact of various types of noise on Quantum Key Distribution protocols
+is vital for ensuring the security and reliability of communication systems. Quantum Key
+Distribution is known to provide unconditional security, but the deployment of such
+systems is greatly influenced by the interaction with the environment.
+It is vital to comprehend the impact of various types of noise on Quantum Key
+Distribution protocols to assess the reliability and limits of such systems. This study
+on the impact of noise on Quantum Key Distribution protocols helps to determine the
+conditions required for the deployment of such systems.
+In addition, the study helps to comprehend the effectiveness of various Quantum
+Key Distribution protocols, which is vital for the selection of the best protocols for the
+deployment of such systems. The study also helps to develop effective techniques for the
+deployment of Quantum Key Distribution systems, which is vital for the enhancement of
+such systems.
+Overall, the study helps to bridge the gap between the deployment of Quantum
+Key Distribution systems and the existing theories on the deployment of such systems.
+This is vital for the enhancement of Quantum Key Distribution systems.
+1.4
+Objectives
+The objectives of this project are:
+• To design and investigate the effects of various quantum noise channels such as
+depolarizing noise, phase damping, and amplitude damping on various QKD pro-
+tocols.
+2
+
+=== PAGE 13 ===
+• To simulate the QKD protocols such as BB84, B92, and E91 in the presence of
+noisy channels by using the Qiskit tool.
+• To investigate the various performance criteria such as Quantum Bit Error Rate
+and secret key rates at various levels of noise.
+• To investigate the robustness and reliability of various QKD protocols in the pres-
+ence of noisy channels.
+• To investigate the effects of various combined noise channels on the design of quan-
+tum channels.
+1.5
+Scope of Work
+This project is centered on the analysis and simulation of the performance of three pop-
+ularly studied Quantum Key Distribution (QKD) protocols, namely the BB84, B92, and
+E91 protocols. The performance analysis is centered on the effects of different quantum
+noise models, including depolarizing noise, phase damping noise, and amplitude damping
+noise.
+The project scope is centered on the simulation and analysis of the performance
+of the above QKD protocols using the Qiskit simulation platform. The performance is
+evaluated using different parameters, including the Quantum Bit Error Rate (QBER).
+It is important to note that the project is centered on the simulation of the per-
+formance of the QKD protocols. It is not centered on the actual implementation using
+hardware. Moreover, the project is centered on the standard quantum noise models. It
+is not centered on the effects of sophisticated side-channel attacks.
+This project is centered on the simulation and analysis of the performance of the
+above QKD protocols.
+1.6
+Report Organization
+The report is organized as follows:
+• Chapter 1 includes an introduction to the project, which includes background,
+problem statement, significance, objectives, and scope.
+• Chapter 2 includes an extensive review of existing literature related to QKD pro-
+tocols, noise, and security.
+• Chapter 3 includes an explanation of the identified gap, problem statement, objec-
+tives, and methodology.
+3
+
+=== PAGE 14 ===
+• Chapter 4 includes an explanation of the system design, system architecture, system
+workflow, and methodology used to perform noise modeling and protocol evaluation.
+• Chapter 5 includes an explanation of the expected outcome and an analysis of the
+performance of the QKD protocol in noisy environments.
+• Chapter 6 concludes the report and explains the objectives and future work to be
+performed in the subsequent stages of the project.
+4
+
+=== PAGE 15 ===
+CHAPTER 2
+LITERATURE REVIEW
+2.1
+Overview of Quantum Key Distribution Protocols
+Quantum Key Distribution, or QKD, facilitates secure communication through the appli-
+cation of quantum mechanics principles such as superposition and entanglement. Unlike
+classical cryptography, QKD provides unconditional security because any attempt at in-
+tercepting messages will be reflected in disturbances to the quantum channel.
+The BB84 protocol, first proposed by Bennett and Brassard in 1984, was one of
+the first quantum key distribution protocols to be developed.
+This protocol employs
+quantum states encoded in different bases, allowing for the detection of an eavesdropper
+in the quantum channel through an increased probability of errors.
+The B92 protocol, also known as Bennett’s protocol, was first proposed by Bennett
+in 1992. This protocol is a simplified version of the BB84 protocol, employing only two
+quantum states. Although this has reduced the complexity of QKD, it also makes the
+system more susceptible to channel noise.
+The E91 protocol, first proposed by Ekert, employs quantum entanglement and
+Bell’s inequalities to provide unconditional security. Although theoretically sound, this
+protocol is more difficult to set up because of the entangled states involved.
+The key characteristics of commonly used QKD protocols are summarized in Ta-
+ble 2.1.
+Table 2.1: Comparison of QKD Protocols
+Protocol
+Type
+Strength
+Limitation
+BB84
+Discrete Variable
+High robustness
+Moderate sensitivity to noise
+B92
+Discrete Variable
+Simple implementation
+High error sensitivity
+E91
+Entanglement-based
+Strong security
+Complex setup
+Recent developments in QKD have emphasized the improvement of both efficiency
+and security in a practical context. Several new methods have been proposed to relax the
+demand for the use of ideal single-photon sources and improve resistance to intercept-
+resend and collective attacks [?]. Furthermore, increasing attention is being paid to the
+improvement of the performance of protocols in a noisy environment, which is a major
+5
+
+=== PAGE 16 ===
+problem in practical quantum communication systems.
+These developments have emphasized the need for a comprehensive analysis of the
+behavior of different QKD protocols in a noisy environment, which is the focus of this
+study.
+2.2
+Noise in Quantum Communication Channels
+The practical applicability of Quantum Key Distribution (QKD) systems is largely lim-
+ited by the level of noise in quantum communication channels. Unlike in theory, quantum
+systems are always open systems, which are in constant interaction with their environ-
+ment, leading to decoherence, hence limiting quantum system performance. This affects
+the Quantum Bit Error Rate (QBER) and hence the key rate.
+Different types of noise have been studied in literature, with channel-induced noise,
+which includes attenuation and scattering, having a significant effect on quantum com-
+munication systems, especially in optical fiber and free-space quantum key distribution
+systems. In fiber-based quantum key distribution, attenuation and dispersion are major
+problems, limiting the distance over which quantum keys can be transmitted, while polar-
+ization fluctuations add to errors in quantum state reception [23]. In free-space quantum
+key distribution, environmental conditions such as turbulence, solar radiation, and back-
+ground light are a major source of noise, making daytime quantum key distribution a
+challenge [5][22].
+Apart from channel noise, device noise also plays a vital role. Impurities in modu-
+lator, detector, and laser sources cause amplitude noise, phase noise, and depolarization
+noise. All these noise sources affect the quantum state of the signal during transmission.
+As a result, incorrect bit values are interpreted at the receiver end [8]. Various research
+works have shown that preparation noise and detection noise, also known as trusted noise,
+can have a significant impact on the performance of the system. An explicit model of
+these noise sources is required to obtain accurate results [8].
+Continuous Variable Quantum Key Distribution Systems: QKD systems that use
+CV have a high sensitivity to noise.
+CV-QKD systems suffer from noise caused by
+quantum noise and classical noise. DV-QKD has discrete values for the signal, whereas
+CV-QKD has a continuous signal. The signal has a very low signal-to-noise ratio. Digital
+signal processing techniques have to be employed to obtain useful information from the
+noisy signal [23].
+Another significant factor that has been emphasized in recent research is the corre-
+lated noise present in QKD systems. In high-speed QKD systems, intensity correlations
+between successive pulses are present. These correlations cause security threats and re-
+duce the efficiency of key generation [3].
+Theoretical investigations have also been conducted to evaluate the limits of noise
+6
+
+=== PAGE 17 ===
+tolerance in QKD systems. For example, limits on the maximum allowable excess noise in
+continuous variable quantum key distribution have been studied, and it has been shown
+that there exist some thresholds beyond which secure key generation is not possible [9].
+This emphasizes the importance of noise modeling in system performance evaluation.
+Although extensive investigations have been conducted on QKD systems, a draw-
+back of these investigations is that they mainly concentrate on individual noise sources,
+whereas in a quantum communication system, typically multiple noise sources will be
+simultaneously present, and they will be acting in a complex manner.
+2.3
+Security Analysis and Attack Models in Practical QKD Systems
+Though in theory, QKD is unconditionally secure, in practice, there are a number of
+attack strategies, which take advantage of certain loopholes in the system and its imple-
+mentation.
+The most extensively investigated attack on a practical system is the Photon Num-
+ber Splitting (PNS) attack, which specifically targets weak coherent pulse-based imple-
+mentations of QKD protocols. Due to the difficulty in achieving a perfect single-photon
+source, in practice, there is a possibility of multiple-photon pulses, which can be split by
+a malicious party, allowing them to obtain information without leaving any disturbances,
+thus violating security [24].
+The Intercept Resend attack is another basic attack, in which a malicious party
+intercepts a quantum state and then sends a new quantum state to the receiver. Even
+this attack leaves a number of errors, which are detectable through a high QBER, but
+this is another critical attack, which needs to be taken into consideration.
+More complex attacks include those which take advantage of certain loopholes in the
+system, such as Trojan Horse attacks, which involve injecting light to obtain information
+on certain internal parameters, and detector blinding, in which a malicious party tries to
+control detector outputs, thus showing that security is not just a protocol-based concept
+but is also related to physical implementations [7].
+Recently, research has been directed towards filling this gap by creating more re-
+alistic security models. Entropy accumulation frameworks enable the rigorous proof of
+security while considering finite-size conditions and general attack scenarios, including
+coherent attacks [6]. Furthermore, modulator-free QKD systems have been introduced
+to overcome the security loopholes associated with the modulator components, reducing
+information leakage through side channels [7].
+It is interesting to note that some research has been directed towards unconven-
+tional approaches where decoherence is artificially introduced to restrict the information
+available to the attacker. This decoherence-based approach to QKD proves that, in some
+cases, noise can be used as an effective means to enhance the security of the system [8].
+7
+
+=== PAGE 18 ===
+In addition, the intensity fluctuations observed in the devices are found to be another
+security loophole not considered in the system. New protocols have been introduced to
+overcome such correlations, thus improving the robustness of the system [3].
+It is evident from the above facts that the security of the QKD system is not only
+related to the protocol used but also to the modeling of the system.
+2.4
+Practical Implementations and Deployment Challenges
+The transition of QKD from theoretical models to practical systems has resulted in the
+development of several platforms for implementing QKD systems, which have different
+advantages and disadvantages.
+Fiber-based QKD systems are the most developed and deployed systems due to their
+compatibility with existing optical communication systems. However, these systems are
+limited by channel loss, dispersion, and polarization effects. Such effects are major draw-
+backs for these systems and have limited the transmission distance and key generation
+rate [23]. Nevertheless, these systems are the main components of metropolitan quantum
+communication systems.
+Free-space QKD systems have shown greater advantages compared to fiber-based
+systems due to their ability to establish communication in scenarios where the use of
+fibers is not feasible. Such systems are of great use in urban scenarios. However, these
+systems are very sensitive to atmospheric conditions such as turbulence and radiation,
+which cause fluctuations in signal transmission [5][22].
+Recent studies have shown the feasibility of implementing free-space and fiber-
+based systems in a hybrid form. Such systems have shown greater advantages by taking
+advantage of the benefits of both systems and are of great use in metropolitan scenarios
+[22].
+Satellite-based QKD is seen as one promising way to achieve long-distance and
+global-scale secure communication. It is able to transcend the distance limitations of
+optical-based QKD. Nevertheless, it is subject to challenges such as beam divergence,
+pointing errors, and attenuation. These challenges affect the performance and reliability
+of the satellite-based QKD [10].
+In addition to optical-based QKD, microwave-based QKD is also being considered
+for its potential to be integrated with superconducting quantum processors. It is seen to
+achieve secure communication over short distances. It is thus seen as having the potential
+to expand the prospects for quantum computing networks [4].
+These different approaches to QKD illustrate the point that the deployment of QKD
+is subject to many factors.
+8
+
+=== PAGE 19 ===
+2.5
+Enhancement Techniques for Performance and Noise Mitigation
+In order to overcome the problems posed by noise and practicality, several enhancement
+methods have been proposed in the literature.
+High-dimensional QKD protocols have also been proposed, which extend the en-
+coding space beyond binary systems. This provides a greater information capacity per
+photon. This method is useful for increasing key generation rates and for overcoming the
+problems posed by noise [12].
+Frequency bin encoding is another new method of encoding information into pho-
+tons. In this method, information is encoded in the frequency domain of photons. This
+method provides an alternative method for encoding information into photons. However,
+it is sensitive to phase noise and requires phase stabilization [13].
+Recently, Digital Signal Processing (DSP) has been recognized as an important tool
+in modern QKD systems, particularly for CV-QKD systems. DSP is useful for overcoming
+the problems posed by low signal-to-noise ratio [23].
+Other methods are also based on increasing key generation rates. In this regard,
+a hybrid method based on the use of chaotic dynamics and QKD is proposed to extend
+short keys into longer keys, thereby increasing the key generation rate [20].
+Furthermore, new protocols have also been proposed to improve the efficiency and
+robustness of QKD systems. The protocols are based on optimizing the trade-off between
+quantum resource consumption and security [24].
+2.6
+Post-processing and Key Reconciliation Techniques
+This is one of the important stages in the QKD system, which guarantees the two com-
+municating parties have the same and secure keys.
+It involves the processes of error
+correction, information reconciliation, and privacy amplification.
+Some of the common reconciliation techniques used in the QKD system include
+the Cascade and the LDPC-based reconciliation techniques. These techniques, although
+popular, have some challenges, especially when the signal-to-noise ratio is low. They
+may compromise the security of the communication process by allowing some information
+leakage. They may also require high computational power [23].
+Recently, new techniques were introduced to improve the efficiency of the recon-
+ciliation process. Polynomial interpolation-based techniques can be used to ensure the
+accuracy of the key agreement process. They can also ensure minimal information leakage
+during the process [25].
+In addition, the combination of the error correction and the encryption processes has
+been studied to ensure the efficiency of the QKD communication process. It is possible
+to improve the efficiency and the robustness of the communication process by using this
+combination [17].
+9
+
+=== PAGE 20 ===
+2.7
+Discussion and Identified Research Gap
+This can be validated based on the literature, which indicates substantial advancements
+in the development of QKD protocols, security analysis, noise modeling, and implemen-
+tation. Various studies have been conducted to resolve specific issues related to noise,
+security, and performance.
+However, one major limitation has been observed in most of the existing works. The
+majority studies have been conducted to assess the impact of individual noise models, i.e.,
+depolarizing noise, phase damping noise, and amplitude damping noise. Although these
+studies have provided substantial insights, the combined impact of multiple noise models,
+which often occur simultaneously in real-world scenarios, has not been considered.
+Further, the evaluation of multiple QKD protocols under noisy environments has
+not been conducted. The major QKD protocols, i.e., BB84, B92, and E91, have been
+evaluated independently. This indicates the need to develop an evaluation framework
+that can assess the impact of multiple noise models simultaneously and the performance
+of multiple QKD protocols under noisy environments.
+This gap in the existing works has been addressed in the proposed work, and the
+foundation of this project can be established.
+10
+
+=== PAGE 21 ===
+CHAPTER 3
+PROBLEM STATEMENT AND
+METHODOLOGY
+3.1
+Refined Problem Statement
+Quantum Key Distribution (QKD) is a method of secure communication using quantum
+mechanics principles. The practical realization of a quantum key distribution system is,
+however, significantly influenced by noise in a quantum communication system. There are
+different types of noise, which include depolarizing noise, phase noise, amplitude noise,
+thermal noise, and transmission loss, which result in errors in quantum systems, thereby
+increasing the quantum bit error rate and decreasing the key generation rate.
+In a quantum system, noise acts as an open quantum system, which affects quantum
+information, thereby influencing quantum key distribution protocols.
+The existing research on quantum key distribution protocols has focused on in-
+vestigating the effect of individual noise on quantum key distribution protocols. Even
+though this research has provided significant insights, this is not a realistic situation, as
+in a quantum system, there are multiple noise sources, which act simultaneously in a
+quantum communication system.
+Thus, there is a lack of research on investigating the effect of multiple noise on
+quantum key distribution protocols, which provides a clear understanding of quantum
+key distribution protocol performance and its security.
+The existing research on quantum key distribution protocols has focused on investi-
+gating the effect of individual noise on quantum key distribution protocols, which is not
+a realistic situation, as in a quantum system, there are multiple noise sources, which act
+simultaneously in a quantum communication system.
+Thus, there is a lack of research on investigating the effect of multiple noise on
+quantum key distribution protocols, which provides a clear understanding of quantum
+key distribution protocol performance and its security.
+3.2
+Research Gap
+Based on the literature review, the following research gaps are identified:
+• In a majority of studies done so far, the impact of individual noise models has been
+analyzed separately, whereas the impact of a combination of the presence of multiple
+11
+
+=== PAGE 22 ===
+noise models in actual quantum communication systems has not been considered.
+• Comparative studies on the performance of multiple QKD protocols under actual
+noisy conditions have not been conducted.
+• In a majority of analyses done so far, actual quantum communication systems
+have been considered to operate under ideal conditions, which might result in an
+overestimation of actual performance.
+• The performance of popular QKD protocols such as BB84, B92, and E91 under
+combined noisy conditions has not been analyzed sufficiently.
+These gaps indicate the need to create a realistic evaluation framework to evaluate dif-
+ferent QKD protocols under combined noise conditions, which will provide a realistic
+understanding of QKD protocols.
+3.3
+Project Objectives
+The objectives of this project are:
+• To develop a framework for modeling and analysis of various types of quantum
+noises and their effects on different QKD protocols.
+• To analyze the effects of various types of noises on quantum communication systems.
+• To simulate and analyze the performance of different protocols like BB84, B92, and
+E91 in noisy environments.
+• To analyze different performance parameters like Quantum Bit Error Rate (QBER)
+and secret key rate in different noisy environments.
+3.4
+Proposed Methodology
+The methodology to be followed in the proposed work is to evaluate the performance of
+the Quantum Key Distribution (QKD) protocols under realistic noisy quantum channel
+environments. The methodology to be followed is as follows:
+1. Selection of QKD Protocols:Three different Quantum Key Distribution (QKD)
+protocols, namely BB84, B92, and E91, will be considered.
+Different types of
+quantum noise channels, including depolarizing noise, phase damping noise, and
+amplitude damping noise, will be considered.
+2. Identification of Noise Models: Different types of quantum noise channels,
+including depolarizing noise, phase damping noise, and amplitude damping noise,
+will be considered.
+12
+
+=== PAGE 23 ===
+3. Noise Modeling using Kraus Operators:These types of noise will be modeled
+mathematically using the Kraus operator representation, which is used to model
+the evolution of quantum states in the presence of noise.
+4. Simulation using Qiskit:These QKD protocols will be implemented using the
+Qiskit platform.
+5. Performance Evaluation:The performance degradation caused by the noise on
+the QKD protocols will be evaluated using different parameters such as Quantum
+Bit Error Rate (QBER).
+6. Comparative Analysis:A comparative analysis will be carried out to evaluate the
+efficiency and reliability of the considered QKD protocols.
+3.5
+Project Plan (Gantt Chart)
+The project is divided into various phases such as problem identification, literature review,
+methodology design, simulation, and analysis. All the phases are arranged in such an
+order that the project moves systematically from theory to practice.
+The first phase includes the identification of the problem and the review of the
+existing literature. The second phase includes the design of the proposed methodology,
+the selection of the suitable noise models, and the selection of the suitable QKD protocols.
+The third phase includes the simulation and performance evaluation with the help of the
+Qiskit framework. The final phase includes the analysis.
+The Gantt chart in Figure 3.1 explains the distribution of the project activities
+during the project duration.
+Figure 3.1: Project Timeline (Gantt Chart)
+13
+
+=== PAGE 24 ===
+CHAPTER 4
+SYSTEM DESIGN AND APPROACH
+4.1
+System Overview
+The objective of this project is to assess the performance of Quantum Key Distribution
+(QKD) protocols in noisy environments, with special emphasis given to understanding
+the impact of different types of noise and noise models. The project focuses on three
+major Quantum Key Distribution protocols: BB84, B92, and E91.
+The proposed system will simulate a quantum communication system, wherein the
+states will be sent over a noisy quantum channel. The process of quantum communication
+consists of encoding, transmission, and measurement, which are all affected by noise.
+The basic idea behind the proposed system is to simulate a quantum communication
+channel, introduce noise according to different models, and then assess the impact of these
+noise models. The proposed system will utilize the Kraus operator to simulate noise in
+the system.
+The performance of Quantum Key Distribution protocols will be tested based on
+specific parameters like Quantum Bit Error Rate and secret key rate.
+The proposed
+system can simulate different types of noise and assess the performance of Quantum
+Key Distribution protocols, which can be used to test the robustness and reliability of
+Quantum Key Distribution protocols.
+4.2
+System Architecture
+The system architecture is also designed to accommodate the simulation of a quantum
+communication framework for the testing of QKD protocols in the presence of noisy
+channels. The system architecture includes the following important components:
+• Quantum State Preparation:Quantum state generation and encoding according
+to the chosen QKD protocols such as BB84, B92, and E91.
+• Quantum Channel:The communication channel through which the quantum in-
+formation is to be transmitted. This channel is also designed to accommodate the
+effects of the environment on the quantum information.
+• Noise Module:Quantum noise modeling such as depolarizing noise, phase damp-
+ing, and amplitude damping. The quantum noise modeling is achieved through the
+14
+
+=== PAGE 25 ===
+Kraus operator formalism.
+• Measurement Module:Quantum state measurement at the receiver’s end accord-
+ing to the appropriate measurement basis.
+• Performance Evaluation Module:Quantum Bit Error Rate (QBER) and secret
+key rate computation to test the efficiency of the QKD protocols.
+Figure 4.1: System Architecture for QKD under Noisy Quantum Channels
+4.3
+Workflow Description
+The workflow of the proposed system comprises a series of operations to be carried out
+in a particular sequence to simulate and evaluate the performance of QKD protocols in
+the presence of noise. The operations to be carried out in the proposed system can be
+described as follows:
+1. Protocol Selection:A particular QKD protocol, such as BB84, B92, or E91, is
+selected for simulation.
+2. Quantum State Preparation: Quantum states, referred to as qubits, are gener-
+ated and encoded in accordance with the selected QKD protocol.
+3. Transmission through Quantum Channel:Quantum states prepared in the
+previous step are transmitted through the quantum communication channel.
+4. Noise Injection:During the transmission of quantum states, the effects of noise,
+including depolarizing noise, phase damping noise, and amplitude damping noise,
+are introduced using the respective noise models.
+15
+
+=== PAGE 26 ===
+5. Measurement at Receiver:Quantum states received during the transmission pro-
+cess are measured using randomly selected measurement bases.
+6. Sifting and Key Generation:Classical communication is employed to compare
+the measurement bases and eliminate those measurements that do not match the
+basis, thereby producing the sifted key.
+7. Performance Evaluation:Key performance parameters, including the Quantum
+Bit Error Rate (QBER) and the secret key rate, are computed.
+8. Comparative Analysis:The performance of different QKD protocols is compared
+to evaluate the efficiency and robustness of the respective protocols.
+4.4
+Noise Modeling Approach
+Noise modeling is an important part of the proposed system, and it helps in the simula-
+tion of realistic quantum communication scenarios. Quantum systems are generally not
+isolated in realistic scenarios and are often coupled to the environment. This leads to
+decoherence and a loss of quantum information. Quantum noise channels are generally
+used to simulate such effects.
+In this paper, the Kraus operator formalism is used for modeling the noise in a
+quantum system. The Kraus operator formalism is a method of representing the evolution
+of quantum systems in open environments by completely positive trace-preserving maps.
+The following types of noise are considered:
+• Depolarizing Noise: This type of noise channel randomizes the quantum state
+with some probability, effectively putting the state in a maximally mixed state.
+• Phase Damping Noise/Phase Noise: This type of noise affects the phase of the
+quantum state but does not affect the energy level, resulting in loss of coherence in
+the quantum state.
+• Amplitude Damping/Thermal Noise: This type of noise is related to energy
+loss in the quantum system, where the quantum state relaxes to a lower energy
+state.
+These noise models are included in the quantum communication channel during
+simulation using the Qiskit noise models. Individual and combined scenarios of noise are
+taken into consideration to ensure realistic simulation.
+Through the variation of the noise parameters, the system is able to analyze the
+effect of different types of noise and their combinations on the performance of QKD
+protocols in terms of QBER and the secret key rates.
+16
+
+=== PAGE 27 ===
+4.5
+Protocol Evaluation Strategy
+The protocol evaluation strategy is a method for evaluating and comparing the perfor-
+mance of various quantum key distribution protocols under similar noisy environments.
+The aim of this research is to evaluate and assess the robustness and efficiency of different
+quantum key distribution protocols, namely BB84, B92, and E91, under various noisy
+conditions.
+The key performance parameters used in this research for protocol evaluation are
+as follows:
+• Quantum Bit Error Rate (QBER): This is a key parameter for evaluating and
+measuring the percentage of errors in a quantum key, which is generally used to
+determine any possible noise or eavesdropping in a quantum system.
+• Secret Key Rate: This is another key parameter used to determine the rate at
+which a quantum key is generated, which gives a clear indication of the efficiency
+of a quantum system.
+The protocols are implemented under different noisy conditions, both individually
+and in combination, and their performance is analyzed by changing the noise conditions.
+The protocols are then analyzed and compared with each other to determine their
+advantages, disadvantages, and robustness under noisy conditions, which helps in a clear
+understanding of these protocols under real-world conditions and helps in choosing a
+suitable quantum key distribution protocol for implementation.
+4.6
+Discussion of Design Approach
+The design that has been proposed is more concerned with testing and comparing different
+QKD protocols that already exist, rather than developing a new one. This has been done
+to gain a deeper understanding of how different QKD protocols perform.
+The system has also been designed to allow for a comparative approach, where
+different QKD protocols such as BB84, B92, and E91 can be tested under similar noisy
+conditions. This will enable a more accurate comparison of these protocols.
+The inclusion of different types of noise, such as individual and combined, also
+addresses a limitation that has been identified in earlier studies, where only a single type
+of noise has been considered.
+The proposed design will enable a deeper understanding of how QKD protocols
+can be applied in real-world scenarios, thereby bridging the gap that exists in terms of
+theoretical and actual performance evaluation.
+17
+
+=== PAGE 28 ===
+Figure 4.2: Workflow of QKD Simulation under Noisy Conditions
+18
+
+=== PAGE 29 ===
+Figure 4.3: Modeling of Quantum Noise using Kraus Operators in a Quantum Channel
+19
+
+=== PAGE 30 ===
+CHAPTER 5
+EXPECTED OUTCOMES AND ANALYSIS
+5.1
+Expected Behaviour of QKD Protocols Under Noise
+QKD protocols are naturally more sensitive to the noise present in the quantum commu-
+nication channel. Quantum states are very sensitive to environmental noise. Based on
+the studies carried out on the protocols, it can be concluded that the noise present in
+the quantum channel would have a significant impact on the performance of the QKD
+protocols. It has been understood that the increase in noise levels in the quantum channel
+would increase the Quantum Bit Error Rate. An increase in the QBER means that there
+is a possibility of errors in the key generation. The errors in key generation can also be
+interpreted as a possibility of eavesdropping in the QKD protocols. An increase in the
+QBER means that there is a reduction in the secret key generation rate. The increase in
+errors means that more errors need to be removed during the error correction and privacy
+amplification procedures. If the noise level is high, then the secret key generation rate
+would fall drastically. In some cases, it can also be concluded that the generation of secret
+keys is not possible. It has been understood that different QKD protocols have different
+sensitivities to noise. The protocols that have simpler structures are more sensitive to
+errors. Entanglement-based protocols have different sensitivity to noise. It can also be
+concluded that there is a trade-off in the noise levels, QBER, and secret key generation
+rates. The impact of noise on the performance of the QKD protocols can be understood
+from the above discussions.
+5.2
+Impact of Noise on System Performance
+Different types of noise have different effects on QKD protocols. The effects of different
+types of noise on QKD protocols are as follows:
+• Depolarizing Noise: Introduces random errors by transforming quantum states
+into mixed states with a certain probability. This may lead to incorrect measure-
+ment outcomes and a significant increase in Quantum Bit Error Rate (QBER).
+• Phase Damping (Phase Noise): Affects the phase information of quantum
+states without changing the energy levels of the quantum systems. This may cause
+a loss of coherence and a decrease in measurement accuracy, especially for phase-
+encoded quantum systems.
+20
+
